@@ -1,0 +1,391 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   BINTANGMATIKA DESIGN TOKENS & BASE SYSTEM
+   Palette:
+   - Deep Space Navy: #0D1B4B
+   - Deeper Night:    #081133
+   - Cosmic Blue:     #1A2F7A
+   - Starlight Yellow:#FFD234
+   - Milky White:     #F5F4F0
+   ========================================================================== */
+:root {
+  --bm-navy: #0D1B4B;
+  --bm-navy-deep: #081133;
+  --bm-cosmic: #1A2F7A;
+  --bm-cosmic-soft: #243D94;
+  --bm-yellow: #FFD234;
+  --bm-yellow-hover: #FFE066;
+  --bm-milk: #F5F4F0;
+  --bm-milk-border: #E5E1D6;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  background-color: var(--bm-navy);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--bm-yellow);
+  color: var(--bm-navy);
+}
+
+.font-bm-display {
+  font-family: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+.font-bm-body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Tabular numbers for prices, scores, stations */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   COSMIC STARFIELD BACKGROUNDS (GPU-SAFE, PURE CSS)
+   ========================================================================== */
+.bm-starfield {
+  background-color: var(--bm-navy);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(2px 2px at 28% 72%, rgba(255, 210, 52, 0.45) 50%, transparent 100%),
+    radial-gradient(1px 1px at 44% 26%, rgba(255, 255, 255, 0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 63% 14%, rgba(191, 219, 254, 0.5) 50%, transparent 100%),
+    radial-gradient(2px 2px at 78% 64%, rgba(255, 210, 52, 0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 28%, rgba(255, 255, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 18% 88%, rgba(191, 219, 254, 0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 54% 82%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+    radial-gradient(circle at 20% 0%, rgba(26, 47, 122, 0.65), transparent 55%),
+    radial-gradient(circle at 85% 30%, rgba(255, 210, 52, 0.08), transparent 45%);
+}
+
+.bm-starfield-subtle {
+  background-color: var(--bm-navy);
+  background-image:
+    radial-gradient(1.5px 1.5px at 15% 22%, rgba(255, 255, 255, 0.35) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 72% 18%, rgba(255, 210, 52, 0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 42% 76%, rgba(255, 255, 255, 0.3) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 86% 74%, rgba(191, 219, 254, 0.35) 50%, transparent 100%),
+    radial-gradient(circle at 50% 0%, rgba(26, 47, 122, 0.5), transparent 60%);
+}
+
+/* Subtle floating star twinkle (GPU-only opacity) */
+@keyframes bm-twinkle {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+.bm-twinkle {
+  animation: bm-twinkle 3.6s ease-in-out infinite;
+}
+.bm-twinkle-slow {
+  animation: bm-twinkle 4.4s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* ==========================================================================
+   PRIMARY CTA BUTTON (STARLIGHT YELLOW ON NAVY / MILK)
+   ========================================================================== */
+.bm-cta-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bm-yellow);
+  color: var(--bm-navy);
+  font-weight: 800;
+  border-radius: 1rem;
+  border: 2px solid #EAB914;
+  box-shadow: 0 6px 0 #C99A00, 0 12px 24px -6px rgba(13, 27, 75, 0.38);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 0.18s ease,
+              box-shadow 0.18s ease;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .bm-cta-primary:hover {
+    background-color: var(--bm-yellow-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #C99A00, 0 18px 30px -6px rgba(255, 210, 52, 0.28);
+  }
+}
+
+.bm-cta-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 3px 0 #C99A00, 0 6px 12px -4px rgba(13, 27, 75, 0.3);
+}
+
+.bm-cta-primary:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.bm-cta-primary.is-loading {
+  opacity: 0.88;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   SURFACE CARDS (DARK COSMIC & LIGHT MILKY WHITE)
+   ========================================================================== */
+.bm-card-light {
+  background-color: #ffffff;
+  border: 1px solid var(--bm-milk-border);
+  box-shadow: 0 8px 24px -10px rgba(13, 27, 75, 0.08);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  .bm-card-light:hover {
+    border-color: rgba(26, 47, 122, 0.28);
+    box-shadow: 0 14px 32px -12px rgba(13, 27, 75, 0.14);
+    transform: translateY(-2px);
+  }
+}
+
+.bm-card-cosmic {
+  background: linear-gradient(180deg, rgba(26, 47, 122, 0.92) 0%, rgba(19, 36, 98, 0.96) 100%);
+  border: 1px solid rgba(147, 179, 255, 0.22);
+  box-shadow: 0 12px 32px -12px rgba(5, 10, 32, 0.55);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+
+@media (hover: hover) {
+  .bm-card-cosmic:hover {
+    border-color: rgba(255, 210, 52, 0.45);
+    transform: translateY(-2px);
+  }
+}
+
+/* Visual Placeholder Frames (honest, crisp, zero CLS) */
+.bm-placeholder-dark {
+  background: rgba(13, 27, 75, 0.65);
+  border: 1.5px dashed rgba(255, 210, 52, 0.55);
+}
+
+.bm-placeholder-light {
+  background: rgba(26, 47, 122, 0.04);
+  border: 1.5px dashed rgba(26, 47, 122, 0.32);
+}
+
+/* ==========================================================================
+   BINTANGMATIKA APP SPRITESHEET (1000x1500 — SINGLE IMAGE REQUEST)
+   Source: https://app.bintangmatika.com/assets/sprites.png
+   ========================================================================== */
+.bm-sprite {
+  display: block;
+  width: 100%;
+  background-image: url('https://app.bintangmatika.com/assets/sprites.png');
+  background-repeat: no-repeat;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.bm-sprite-card {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.22s ease;
+}
+
+@media (hover: hover) {
+  .bm-sprite-card:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 12px 20px rgba(13, 27, 75, 0.2));
+  }
+}
+
+/* 8 Core Mini Games */
+.bm-sp-kotak-misteri {
+  aspect-ratio: 273 / 173;
+  background-size: 366.3004% 867.0520%;
+  background-position: 2.0633% 1.2811%;
+}
+
+.bm-sp-pasangan-setara {
+  aspect-ratio: 274 / 172;
+  background-size: 364.9635% 872.0930%;
+  background-position: 41.1846% 1.2801%;
+}
+
+.bm-sp-pawai-barisan {
+  aspect-ratio: 273 / 173;
+  background-size: 366.3004% 867.0520%;
+  background-position: 2.0633% 14.9962%;
+}
+
+.bm-sp-bagi-rata-bekal {
+  aspect-ratio: 274 / 173;
+  background-size: 364.9635% 867.0520%;
+  background-position: 41.1846% 15.0716%;
+}
+
+.bm-sp-kalimat-bolong {
+  aspect-ratio: 273 / 172;
+  background-size: 366.3004% 872.0930%;
+  background-position: 2.0633% 28.8404%;
+}
+
+.bm-sp-timbangan-pasar {
+  aspect-ratio: 274 / 172;
+  background-size: 364.9635% 872.0930%;
+  background-position: 41.1846% 28.8404%;
+}
+
+.bm-sp-detektif-sudut {
+  aspect-ratio: 274 / 173;
+  background-size: 364.9635% 867.0520%;
+  background-position: 1.9284% 42.5772%;
+}
+
+.bm-sp-tabel-kelas {
+  aspect-ratio: 274 / 173;
+  background-size: 364.9635% 867.0520%;
+  background-position: 41.1846% 42.5772%;
+}
+
+/* Upcoming Mini Games & Final Chapter Tower */
+.bm-sp-hujan-angka {
+  aspect-ratio: 273 / 172;
+  background-size: 366.3004% 872.0930%;
+  background-position: 2.0633% 56.3253%;
+}
+
+.bm-sp-tarik-tambang {
+  aspect-ratio: 274 / 172;
+  background-size: 364.9635% 872.0930%;
+  background-position: 41.1846% 56.3253%;
+}
+
+.bm-sp-menara-bintang {
+  aspect-ratio: 274 / 204;
+  background-size: 364.9635% 735.2941%;
+  background-position: 2.0661% 71.8364%;
+}
+
+/* Reward Gallery & Secret Word */
+.bm-sp-teka-teki {
+  aspect-ratio: 376 / 477;
+  background-size: 265.9574% 314.4654%;
+  background-position: 95.5128% 2.3460%;
+}
+
+.bm-sp-kata-rahasia {
+  aspect-ratio: 376 / 139;
+  background-size: 265.9574% 1079.1367%;
+  background-position: 95.5128% 37.8398%;
+}
+
+/* Mobile App Map Screen (Kelas 3 — Peta Perjalanan Bintang) */
+.bm-sp-peta-kelas3 {
+  aspect-ratio: 375 / 830;
+  background-size: 266.6667% 180.7229%;
+  background-position: 99.8400% 99.8507%;
+}
+
+.bm-sp-peta-kelas3-top {
+  aspect-ratio: 375 / 299;
+  background-size: 266.6667% 501.6722%;
+  background-position: 99.8400% 55.7036%;
+}
+
+/* Parent Progress & Charts */
+.bm-sp-akurasi-harian {
+  aspect-ratio: 320 / 209;
+  background-size: 312.5000% 717.7033%;
+  background-position: 42.9412% 72.9667%;
+}
+
+.bm-sp-waktu-ratarata {
+  aspect-ratio: 320 / 206;
+  background-size: 312.5000% 728.1553%;
+  background-position: 42.9412% 89.6445%;
+}
+
+.bm-sp-hari-ini {
+  aspect-ratio: 290 / 222;
+  background-size: 344.8276% 675.6757%;
+  background-position: 0.0000% 89.5149%;
+}
+
+/* ==========================================================================
+   ACCORDION / DETAILS SMOOTH INDICATOR
+   ========================================================================== */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .bm-chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   SCROLL-REVEAL SYSTEM (GPU-ACCELERATED & A11Y-COMPLIANT)
+   ========================================================================== */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.reveal-ready [data-reveal="fade-up"],
+html.reveal-ready [data-reveal=""] {
+  transform: translate3d(0, 22px, 0);
+}
+
+html.reveal-ready [data-reveal="fade-in"] {
+  transform: translate3d(0, 0, 0);
+}
+
+html.reveal-ready [data-reveal="zoom-in"] {
+  transform: translate3d(0, 14px, 0) scale(0.97);
+}
+
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+html.reveal-ready [data-reveal-delay="50"]  { transition-delay: 50ms; }
+html.reveal-ready [data-reveal-delay="100"] { transition-delay: 100ms; }
+html.reveal-ready [data-reveal-delay="150"] { transition-delay: 150ms; }
+html.reveal-ready [data-reveal-delay="200"] { transition-delay: 200ms; }
+html.reveal-ready [data-reveal-delay="250"] { transition-delay: 250ms; }
+html.reveal-ready [data-reveal-delay="300"] { transition-delay: 300ms; }
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bm-twinkle,
+  .bm-twinkle-slow {
+    animation: none !important;
+  }
+  .bm-sprite-card {
+    transition: none !important;
+  }
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

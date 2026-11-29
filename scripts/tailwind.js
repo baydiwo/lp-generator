@@ -3,6 +3,7 @@ const path = require('path');
 const { execSync, spawn } = require('child_process');
 
 const PAGES_DIR = path.join(__dirname, '../src/pages');
+const ROOT_INDEX_HTML = path.join(__dirname, '../index.html');
 const ROOT_INPUT_CSS = path.join(__dirname, '../input.css');
 const TEMPLATE_PAGE = 'sample-landing-page';
 
@@ -13,6 +14,101 @@ function getAvailablePages() {
     .readdirSync(PAGES_DIR, { withFileTypes: true })
     .filter((dirent) => dirent.isDirectory())
     .map((dirent) => dirent.name);
+}
+
+// Helper to extract <title> from an HTML file
+function extractHtmlTitle(htmlPath) {
+  try {
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+    const match = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    if (!match) return '';
+    return match[1]
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+// Scan src/pages for all index.html (and standalone .html) pages
+function scanPagesManifest() {
+  if (!fs.existsSync(PAGES_DIR)) return [];
+  const entries = fs.readdirSync(PAGES_DIR, { withFileTypes: true });
+  const pages = [];
+
+  entries.forEach((entry) => {
+    if (entry.name.startsWith('.')) return;
+
+    if (entry.isDirectory()) {
+      const indexFile = path.join(PAGES_DIR, entry.name, 'index.html');
+      if (fs.existsSync(indexFile)) {
+        const stat = fs.statSync(indexFile);
+        pages.push({
+          slug: entry.name,
+          title: extractHtmlTitle(indexFile),
+          href: `./src/pages/${encodeURIComponent(entry.name)}/index.html`,
+          path: `src/pages/${entry.name}/index.html`,
+          updatedAt: stat.mtime.toISOString(),
+        });
+        return;
+      }
+
+      // Fallback: check custom .html files inside subfolder
+      const subEntries = fs.readdirSync(path.join(PAGES_DIR, entry.name), { withFileTypes: true });
+      subEntries.forEach((sub) => {
+        if (sub.isFile() && /\.html?$/i.test(sub.name) && !sub.name.startsWith('.')) {
+          const filePath = path.join(PAGES_DIR, entry.name, sub.name);
+          const stat = fs.statSync(filePath);
+          pages.push({
+            slug: `${entry.name}/${sub.name.replace(/\.html?$/i, '')}`,
+            title: extractHtmlTitle(filePath),
+            href: `./src/pages/${encodeURIComponent(entry.name)}/${encodeURIComponent(sub.name)}`,
+            path: `src/pages/${entry.name}/${sub.name}`,
+            updatedAt: stat.mtime.toISOString(),
+          });
+        }
+      });
+    } else if (entry.isFile() && /\.html?$/i.test(entry.name)) {
+      const filePath = path.join(PAGES_DIR, entry.name);
+      const stat = fs.statSync(filePath);
+      pages.push({
+        slug: entry.name.replace(/\.html?$/i, ''),
+        title: extractHtmlTitle(filePath),
+        href: `./src/pages/${encodeURIComponent(entry.name)}`,
+        path: `src/pages/${entry.name}`,
+        updatedAt: stat.mtime.toISOString(),
+      });
+    }
+  });
+
+  return pages.sort((a, b) => {
+    const aIsSample = a.slug === TEMPLATE_PAGE;
+    const bIsSample = b.slug === TEMPLATE_PAGE;
+    if (aIsSample !== bIsSample) return aIsSample ? 1 : -1;
+    return a.slug.localeCompare(b.slug, undefined, { sensitivity: 'base' });
+  });
+}
+
+// Keep static fallback manifest in root index.html in sync with src/pages/
+function syncRootDashboard() {
+  if (!fs.existsSync(ROOT_INDEX_HTML)) return;
+  const html = fs.readFileSync(ROOT_INDEX_HTML, 'utf-8');
+  const fallbackRegex = /(<script\s+id=["']pages-fallback["'][^>]*>)[\s\S]*?(<\/script>)/i;
+  if (!fallbackRegex.test(html)) return;
+
+  const manifest = scanPagesManifest();
+  const serialized = JSON.stringify(manifest, null, 2).replace(/<\/script>/gi, '<\\/script>');
+  const updatedHtml = html.replace(fallbackRegex, (_, open, close) => `${open}\n${serialized}\n  ${close}`);
+
+  if (updatedHtml !== html) {
+    fs.writeFileSync(ROOT_INDEX_HTML, updatedHtml, 'utf-8');
+  }
+  console.log(`🔎 [dashboard] Quick links synced (${manifest.length} halaman ditemukan di src/pages/).`);
 }
 
 // Helper to resolve input CSS file for a page
@@ -81,6 +177,12 @@ const action = process.argv[2] || 'build';
 const targetPage = process.argv[3];
 const availablePages = getAvailablePages();
 
+// Action: scan src/pages and update root index.html fallback manifest
+if (action === 'scan') {
+  syncRootDashboard();
+  process.exit(0);
+}
+
 // Action: create a new landing page folder from template
 if (action === 'create') {
   if (!targetPage) {
@@ -116,6 +218,7 @@ if (action === 'create') {
 
   // Build initial output.css and inline into index.html
   buildPage(targetPage);
+  syncRootDashboard();
   console.log(`🎉 Siap diedit & copy-paste di: src/pages/${targetPage}/index.html`);
   process.exit(0);
 }
@@ -130,6 +233,7 @@ if (action === 'build-all' || (action === 'build' && !targetPage)) {
       console.error(`❌ [${page}] Build failed:`, err.message);
     }
   });
+  syncRootDashboard();
   console.log(`🎉 All pages built & inlined successfully!`);
   process.exit(0);
 }
@@ -192,4 +296,5 @@ if (action === 'watch') {
   });
 } else {
   buildPage(targetPage);
+  syncRootDashboard();
 }

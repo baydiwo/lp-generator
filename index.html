@@ -3,41 +3,1008 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="lp-generator-dashboard" content="true" />
   <title>Scalev LP Generator — Local Dev Dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./src/pages/sample-landing-page/output.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: rgba(15, 23, 42, 0.92);
+      --surface-elevated: rgba(30, 41, 59, 0.72);
+      --border: rgba(71, 85, 105, 0.45);
+      --border-hover: rgba(129, 140, 248, 0.75);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --indigo: #6366f1;
+      --indigo-soft: rgba(99, 102, 241, 0.16);
+      --amber: #fcd34d;
+      --emerald: #34d399;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18% 10%, rgba(99, 102, 241, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.08), transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.86) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1px solid rgba(71, 85, 105, 0.58);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(99, 102, 241, 0.1);
+    }
+
+    @media (max-width: 520px) {
+      .dashboard {
+        padding: 20px 16px;
+        border-radius: 20px;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(30, 27, 75, 0.9);
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      color: #a5b4fc;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      color: var(--text-soft);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .status-pill[data-mode="live"] .status-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+    }
+
+    .status-pill[data-mode="fallback"] .status-dot {
+      background: var(--amber);
+    }
+
+    .header {
+      margin-bottom: 22px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.5rem, 3vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .header p {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85em;
+      background: rgba(2, 6, 23, 0.8);
+      color: var(--amber);
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .panel {
+      background: rgba(2, 6, 23, 0.55);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .count-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 7px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(99, 102, 241, 0.22);
+      color: #c7d2fe;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: flex-end;
+      min-width: 200px;
+    }
+
+    .search-input {
+      width: 100%;
+      max-width: 210px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(71, 85, 105, 0.6);
+      border-radius: 10px;
+      padding: 7px 11px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #64748b;
+    }
+
+    .search-input:focus {
+      border-color: rgba(129, 140, 248, 0.85);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+    }
+
+    .btn-refresh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      background: rgba(30, 27, 75, 0.65);
+      color: #c7d2fe;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
+    }
+
+    .btn-refresh:hover {
+      background: rgba(49, 46, 129, 0.8);
+      border-color: rgba(129, 140, 248, 0.75);
+      color: #ffffff;
+    }
+
+    .btn-refresh:active {
+      transform: scale(0.97);
+    }
+
+    .btn-refresh.is-scanning svg {
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .pages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .page-card {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      background: rgba(30, 27, 75, 0.36);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      border-radius: 14px;
+      padding: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .page-card:hover {
+      background: rgba(49, 46, 129, 0.46);
+      border-color: rgba(129, 140, 248, 0.75);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.65), 0 0 18px rgba(99, 102, 241, 0.16);
+    }
+
+    .page-main-link {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      text-decoration: none;
+      color: inherit;
+      border-radius: 10px;
+    }
+
+    .page-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .page-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .page-slug {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .tag-page {
+      background: rgba(52, 211, 153, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(52, 211, 153, 0.35);
+    }
+
+    .page-title {
+      font-size: 0.81rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .page-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .page-open-label {
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.84rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .page-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding-right: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      border: 1px solid rgba(71, 85, 105, 0.55);
+      background: rgba(15, 23, 42, 0.72);
+      color: #cbd5e1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(99, 102, 241, 0.25);
+      border-color: rgba(129, 140, 248, 0.75);
+      color: #ffffff;
+    }
+
+    .icon-btn.is-copied {
+      border-color: rgba(52, 211, 153, 0.75);
+      color: var(--emerald);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 16px;
+      border: 1px dashed rgba(71, 85, 105, 0.65);
+      border-radius: 14px;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    .commands-panel {
+      background: rgba(2, 6, 23, 0.72);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .commands-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .commands-hint {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .commands-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 560px) {
+      .commands-grid {
+        grid-template-columns: 1fr;
+      }
+      .toolbar-actions {
+        width: 100%;
+        justify-content: stretch;
+      }
+      .search-input {
+        max-width: none;
+        flex: 1;
+      }
+    }
+
+    .cmd-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(51, 65, 85, 0.7);
+      background: rgba(15, 23, 42, 0.75);
+      color: var(--text-soft);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .cmd-btn:hover {
+      border-color: rgba(129, 140, 248, 0.65);
+      background: rgba(30, 41, 59, 0.75);
+    }
+
+    .cmd-btn .cmd-prefix {
+      color: var(--amber);
+    }
+
+    .cmd-btn .cmd-copy {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .cmd-btn.is-copied .cmd-copy {
+      color: var(--emerald);
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex items-center justify-center p-6">
-  <div class="max-w-xl w-full surface-border-card rounded-3xl p-8 text-center">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-950 border border-indigo-500/40 text-xs font-bold uppercase tracking-widest text-indigo-300 mb-4">
-      Scalev Static LP Starter
+<body>
+  <main class="dashboard">
+    <div class="top-bar">
+      <div class="badge">Scalev Static LP Starter</div>
+      <div id="scan-status" class="status-pill" data-mode="scanning">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="scan-status-text">Memindai src/pages...</span>
+      </div>
     </div>
-    <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">
-      LP Generator Workspace
-    </h1>
-    <p class="text-sm sm:text-base text-slate-300 mb-6 leading-relaxed">
-      Seluruh halaman landing page berada di dalam direktori <code class="bg-slate-900 px-2 py-0.5 rounded text-amber-300 border border-slate-700">/src/pages/&lt;nama-halaman&gt;/</code>.
-    </p>
 
-    <div class="text-left bg-slate-900/90 border border-slate-800 rounded-2xl p-4 mb-6">
-      <p class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-3">Halaman Tersedia:</p>
-      <a href="./src/pages/sample-landing-page/index.html" class="flex items-center justify-between p-3.5 rounded-xl bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-500/40 transition">
-        <div>
-          <p class="font-bold text-white text-sm sm:text-base">sample-landing-page</p>
-          <p class="text-xs text-slate-300">src/pages/sample-landing-page/index.html</p>
+    <header class="header">
+      <h1>LP Generator Workspace</h1>
+      <p>
+        Quick link otomatis memindai seluruh halaman landing page di dalam direktori
+        <code>/src/pages/</code>.
+      </p>
+    </header>
+
+    <section class="panel" aria-labelledby="quick-links-heading">
+      <div class="panel-toolbar">
+        <div class="panel-title-wrap">
+          <h2 id="quick-links-heading" class="panel-title">Quick Links</h2>
+          <span id="pages-count" class="count-chip">2</span>
         </div>
-        <span class="text-amber-300 font-bold text-sm">Buka &rarr;</span>
-      </a>
-    </div>
 
-    <div class="text-left bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 space-y-2 font-mono">
-      <p class="text-slate-400 font-sans font-bold uppercase tracking-wider">Quick Commands:</p>
-      <p><span class="text-amber-300">npm run create</span> nama-lp-baru</p>
-      <p><span class="text-amber-300">npm run watch</span> sample-landing-page</p>
-      <p><span class="text-amber-300">npm run build</span> sample-landing-page</p>
-    </div>
-  </div>
+        <div class="toolbar-actions">
+          <input
+            id="page-search"
+            class="search-input"
+            type="search"
+            placeholder="Filter halaman..."
+            aria-label="Filter daftar halaman"
+            autocomplete="off"
+          />
+          <button id="rescan-btn" type="button" class="btn-refresh" title="Scan ulang folder src/pages">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+            <span>Scan Ulang</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="pages-list" class="pages-list" aria-live="polite">
+        <div class="page-card">
+          <a href="./src/pages/bintangmatika/index.html" class="page-main-link">
+            <div class="page-info">
+              <div class="page-name-row">
+                <span class="page-slug">bintangmatika</span>
+                <span class="tag tag-page">Landing Page</span>
+              </div>
+              <p class="page-title">BintangMatika — Latihan Matematika Kelas 3 &amp; 4 SD Mandiri 10 Menit Sehari</p>
+              <div class="page-meta">
+                <span>src/pages/bintangmatika/index.html</span>
+              </div>
+            </div>
+            <span class="page-open-label">Buka &rarr;</span>
+          </a>
+        </div>
+        <div class="page-card">
+          <a href="./src/pages/sample-landing-page/index.html" class="page-main-link">
+            <div class="page-info">
+              <div class="page-name-row">
+                <span class="page-slug">sample-landing-page</span>
+                <span class="tag">Template</span>
+              </div>
+              <p class="page-title">Scalev Digital Launchpad — Paket Lengkap E-Book, Video Tutorial &amp; Template Bisnis Digital</p>
+              <div class="page-meta">
+                <span>src/pages/sample-landing-page/index.html</span>
+              </div>
+            </div>
+            <span class="page-open-label">Buka &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="commands-panel" aria-label="Quick Commands">
+      <div class="commands-header">
+        <span class="panel-title">Quick Commands</span>
+        <span class="commands-hint">Klik untuk salin</span>
+      </div>
+      <div class="commands-grid">
+        <button type="button" class="cmd-btn" data-copy="npm run create nama-lp-baru">
+          <span><span class="cmd-prefix">npm run create</span> nama-lp-baru</span>
+          <span class="cmd-copy">Copy</span>
+        </button>
+        <button type="button" class="cmd-btn" data-copy="npm run watch bintangmatika">
+          <span><span class="cmd-prefix">npm run watch</span> bintangmatika</span>
+          <span class="cmd-copy">Copy</span>
+        </button>
+        <button type="button" class="cmd-btn" data-copy="npm run build bintangmatika">
+          <span><span class="cmd-prefix">npm run build</span> bintangmatika</span>
+          <span class="cmd-copy">Copy</span>
+        </button>
+        <button type="button" class="cmd-btn" data-copy="npm run build:all">
+          <span><span class="cmd-prefix">npm run build:all</span></span>
+          <span class="cmd-copy">Copy</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Static fallback manifest (otomatis disinkronkan oleh scripts/tailwind.js) -->
+  <script id="pages-fallback" type="application/json">
+[
+  {
+    "slug": "bintangmatika",
+    "title": "BintangMatika — Latihan Matematika Kelas 3 & 4 SD Mandiri 10 Menit Sehari",
+    "href": "./src/pages/bintangmatika/index.html",
+    "path": "src/pages/bintangmatika/index.html",
+    "updatedAt": "2026-11-29T08:17:36.165Z"
+  },
+  {
+    "slug": "sample-landing-page",
+    "title": "Scalev Digital Launchpad — Paket Lengkap E-Book, Video Tutorial & Template Bisnis Digital",
+    "href": "./src/pages/sample-landing-page/index.html",
+    "path": "src/pages/sample-landing-page/index.html",
+    "updatedAt": "2026-11-22T13:09:14.697Z"
+  }
+]
+  </script>
+
+  <script>
+    (function () {
+      const PAGES_ROOT_URL = './src/pages/';
+      const SKIP_EXTENSIONS = new Set([
+        '.css', '.js', '.mjs', '.cjs', '.json', '.map', '.md', '.txt',
+        '.png', '.jpg', '.jpeg', '.gif', '.webp', '.svg', '.ico', '.avif',
+        '.woff', '.woff2', '.ttf', '.eot', '.mp4', '.webm', '.mp3', '.pdf', '.zip'
+      ]);
+
+      const listEl = document.getElementById('pages-list');
+      const countEl = document.getElementById('pages-count');
+      const statusEl = document.getElementById('scan-status');
+      const statusTextEl = document.getElementById('scan-status-text');
+      const searchEl = document.getElementById('page-search');
+      const rescanBtn = document.getElementById('rescan-btn');
+
+      let allPages = [];
+
+      function escapeHtml(value) {
+        return String(value || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function safeDecode(value) {
+        try {
+          return decodeURIComponent(value);
+        } catch (_) {
+          return value;
+        }
+      }
+
+      function getExtension(name) {
+        const dot = name.lastIndexOf('.');
+        return dot > 0 ? name.slice(dot).toLowerCase() : '';
+      }
+
+      function getFallbackPages() {
+        try {
+          const el = document.getElementById('pages-fallback');
+          if (!el) return [];
+          const parsed = JSON.parse(el.textContent || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function formatUpdatedAt(dateStr) {
+        if (!dateStr) return '';
+        const date = new Date(dateStr);
+        if (Number.isNaN(date.getTime())) return '';
+        try {
+          return new Intl.DateTimeFormat('id-ID', {
+            day: '2-digit',
+            month: 'short',
+            hour: '2-digit',
+            minute: '2-digit'
+          }).format(date);
+        } catch (_) {
+          return date.toLocaleDateString();
+        }
+      }
+
+      function sortPages(pages) {
+        return pages.slice().sort(function (a, b) {
+          const aIsSample = a.slug === 'sample-landing-page';
+          const bIsSample = b.slug === 'sample-landing-page';
+          if (aIsSample !== bIsSample) return aIsSample ? 1 : -1;
+          return a.slug.localeCompare(b.slug, undefined, { sensitivity: 'base' });
+        });
+      }
+
+      async function fetchDirectoryEntries(dirHref) {
+        try {
+          const res = await fetch(dirHref, {
+            headers: { Accept: 'application/json, text/html;q=0.9, */*;q=0.8' },
+            cache: 'no-store'
+          });
+          if (!res.ok) return null;
+
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+
+          // Mode 1: JSON listing (supported natively by live-server / serve-index)
+          if (contentType.includes('application/json')) {
+            const items = await res.json();
+            if (!Array.isArray(items)) return null;
+            return items
+              .filter(function (name) {
+                return typeof name === 'string' && name.trim() !== '' && name !== '.' && name !== '..' && !name.startsWith('.');
+              })
+              .map(function (name) {
+                const clean = name.replace(/\/+$/, '');
+                return { name: clean, isDirHint: name.endsWith('/') };
+              });
+          }
+
+          // Mode 2: HTML directory index (http-server, python http.server, VS Code Live Server, nginx, etc.)
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          if (doc.querySelector('meta[name="lp-generator-dashboard"]')) {
+            return null;
+          }
+
+          const dirUrl = new URL(dirHref, window.location.href);
+          const dirPath = dirUrl.pathname.endsWith('/') ? dirUrl.pathname : dirUrl.pathname + '/';
+          const found = new Map();
+
+          doc.querySelectorAll('a[href]').forEach(function (anchor) {
+            const rawHref = (anchor.getAttribute('href') || '').trim();
+            if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('?') || /^(mailto:|javascript:|tel:)/i.test(rawHref)) {
+              return;
+            }
+
+            let resolved;
+            try {
+              resolved = new URL(rawHref, dirUrl);
+            } catch (_) {
+              return;
+            }
+
+            if (resolved.origin !== window.location.origin || resolved.search) return;
+            if (!resolved.pathname.startsWith(dirPath) || resolved.pathname === dirPath) return;
+
+            const relative = resolved.pathname.slice(dirPath.length).replace(/\/+$/, '');
+            if (!relative || relative.includes('/')) return;
+
+            const name = safeDecode(relative);
+            if (!name || name === '.' || name === '..' || name.startsWith('.')) return;
+
+            const isDirHint = rawHref.endsWith('/') || anchor.classList.contains('icon-directory');
+            if (!found.has(name)) {
+              found.set(name, { name: name, isDirHint: isDirHint });
+            }
+          });
+
+          return Array.from(found.values());
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function inspectHtmlPage(href, slug, relPath) {
+        try {
+          const res = await fetch(href, { cache: 'no-store' });
+          if (!res.ok) return null;
+
+          const contentType = (res.headers.get('content-type') || '').toLowerCase();
+          if (contentType && !contentType.includes('text/html') && !contentType.includes('application/xhtml')) {
+            return null;
+          }
+
+          const html = await res.text();
+          const doc = new DOMParser().parseFromString(html, 'text/html');
+          if (doc.querySelector('meta[name="lp-generator-dashboard"]')) {
+            return null;
+          }
+
+          const title = (doc.title || '').trim();
+          const descMeta = doc.querySelector('meta[name="description"]');
+          const description = descMeta ? (descMeta.getAttribute('content') || '').trim() : '';
+
+          return {
+            slug: slug,
+            title: title,
+            description: description,
+            href: href,
+            path: relPath,
+            updatedAt: res.headers.get('last-modified') || ''
+          };
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function resolveEntryPages(entry) {
+        const encodedName = encodeURIComponent(entry.name);
+
+        // Standalone .html file directly inside src/pages/
+        if (/\.html?$/i.test(entry.name)) {
+          const href = PAGES_ROOT_URL + encodedName;
+          const slug = entry.name.replace(/\.html?$/i, '');
+          const page = await inspectHtmlPage(href, slug, 'src/pages/' + entry.name);
+          return page ? [page] : [];
+        }
+
+        // Skip non-HTML asset files unless explicitly marked as directory
+        const ext = getExtension(entry.name);
+        if (!entry.isDirHint && ext && SKIP_EXTENSIONS.has(ext)) {
+          return [];
+        }
+
+        // Standard modular folder: src/pages/<slug>/index.html
+        const indexHref = PAGES_ROOT_URL + encodedName + '/index.html';
+        const indexPage = await inspectHtmlPage(indexHref, entry.name, 'src/pages/' + entry.name + '/index.html');
+        if (indexPage) return [indexPage];
+
+        // Fallback: check 1 level deeper for custom .html files inside subfolder
+        const subDirHref = PAGES_ROOT_URL + encodedName + '/';
+        const subEntries = await fetchDirectoryEntries(subDirHref);
+        if (!subEntries || subEntries.length === 0) return [];
+
+        const htmlFiles = subEntries.filter(function (sub) {
+          return /\.html?$/i.test(sub.name);
+        });
+
+        const subPages = await Promise.all(
+          htmlFiles.map(function (sub) {
+            const href = subDirHref + encodeURIComponent(sub.name);
+            const slug = entry.name + '/' + sub.name.replace(/\.html?$/i, '');
+            return inspectHtmlPage(href, slug, 'src/pages/' + entry.name + '/' + sub.name);
+          })
+        );
+
+        return subPages.filter(Boolean);
+      }
+
+      async function scanPagesDirectory() {
+        const entries = await fetchDirectoryEntries(PAGES_ROOT_URL);
+        if (!entries) {
+          return { source: 'fallback', pages: sortPages(getFallbackPages()) };
+        }
+
+        const nestedResults = await Promise.all(entries.map(resolveEntryPages));
+        const deduped = new Map();
+        nestedResults.flat().forEach(function (page) {
+          if (page && page.href && !deduped.has(page.href)) {
+            deduped.set(page.href, page);
+          }
+        });
+
+        return { source: 'live', pages: sortPages(Array.from(deduped.values())) };
+      }
+
+      function setStatus(mode, text) {
+        statusEl.setAttribute('data-mode', mode);
+        statusTextEl.textContent = text;
+      }
+
+      function renderPages(pages) {
+        const query = (searchEl.value || '').trim().toLowerCase();
+        const filtered = !query
+          ? pages
+          : pages.filter(function (page) {
+              return (
+                page.slug.toLowerCase().includes(query) ||
+                (page.title || '').toLowerCase().includes(query) ||
+                (page.path || '').toLowerCase().includes(query)
+              );
+            });
+
+        countEl.textContent = query ? filtered.length + '/' + pages.length : String(pages.length);
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = query
+            ? '<div class="empty-state">Tidak ada halaman yang cocok dengan "<strong>' + escapeHtml(query) + '</strong>".</div>'
+            : '<div class="empty-state">Belum ada halaman di <code>src/pages/</code>.<br />Buat halaman baru dengan <code>npm run create nama-lp-baru</code>.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered
+          .map(function (page) {
+            const isTemplate = page.slug === 'sample-landing-page';
+            const tagHtml = isTemplate
+              ? '<span class="tag">Template</span>'
+              : '<span class="tag tag-page">Landing Page</span>';
+            const titleHtml = page.title && page.title.toLowerCase() !== page.slug.toLowerCase()
+              ? '<p class="page-title" title="' + escapeHtml(page.title) + '">' + escapeHtml(page.title) + '</p>'
+              : '';
+            const updatedLabel = formatUpdatedAt(page.updatedAt);
+            const updatedHtml = updatedLabel ? '<span>&bull; ' + escapeHtml(updatedLabel) + '</span>' : '';
+            const fullUrl = new URL(page.href, window.location.href).href;
+
+            return (
+              '<div class="page-card">' +
+                '<a href="' + escapeHtml(page.href) + '" class="page-main-link">' +
+                  '<div class="page-info">' +
+                    '<div class="page-name-row">' +
+                      '<span class="page-slug">' + escapeHtml(page.slug) + '</span>' +
+                      tagHtml +
+                    '</div>' +
+                    titleHtml +
+                    '<div class="page-meta">' +
+                      '<span>' + escapeHtml(page.path) + '</span>' +
+                      updatedHtml +
+                    '</div>' +
+                  '</div>' +
+                  '<span class="page-open-label">Buka &rarr;</span>' +
+                '</a>' +
+                '<div class="page-actions">' +
+                  '<button type="button" class="icon-btn" data-copy-url="' + escapeHtml(fullUrl) + '" title="Salin URL halaman" aria-label="Salin URL ' + escapeHtml(page.slug) + '">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                      '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+                      '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+                    '</svg>' +
+                  '</button>' +
+                  '<a href="' + escapeHtml(page.href) + '" target="_blank" rel="noopener noreferrer" class="icon-btn" title="Buka di tab baru" aria-label="Buka ' + escapeHtml(page.slug) + ' di tab baru">' +
+                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+                      '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>' +
+                      '<polyline points="15 3 21 3 21 9"></polyline>' +
+                      '<line x1="10" y1="14" x2="21" y2="3"></line>' +
+                    '</svg>' +
+                  '</a>' +
+                '</div>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return ok;
+      }
+
+      async function runScan() {
+        rescanBtn.classList.add('is-scanning');
+        rescanBtn.disabled = true;
+        setStatus('scanning', 'Memindai src/pages...');
+
+        const result = await scanPagesDirectory();
+        allPages = result.pages;
+        renderPages(allPages);
+
+        if (result.source === 'live') {
+          setStatus('live', 'Live Scan · ' + allPages.length + ' halaman');
+        } else {
+          setStatus('fallback', 'Static Manifest · ' + allPages.length + ' halaman');
+        }
+
+        rescanBtn.classList.remove('is-scanning');
+        rescanBtn.disabled = false;
+      }
+
+      searchEl.addEventListener('input', function () {
+        renderPages(allPages);
+      });
+
+      searchEl.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') {
+          searchEl.value = '';
+          renderPages(allPages);
+        }
+      });
+
+      rescanBtn.addEventListener('click', runScan);
+
+      listEl.addEventListener('click', async function (event) {
+        const copyBtn = event.target.closest('[data-copy-url]');
+        if (!copyBtn) return;
+        const url = copyBtn.getAttribute('data-copy-url');
+        if (!url) return;
+        try {
+          await copyText(url);
+          copyBtn.classList.add('is-copied');
+          const prevTitle = copyBtn.getAttribute('title');
+          copyBtn.setAttribute('title', 'URL tersalin!');
+          setTimeout(function () {
+            copyBtn.classList.remove('is-copied');
+            copyBtn.setAttribute('title', prevTitle || 'Salin URL halaman');
+          }, 1400);
+        } catch (_) {}
+      });
+
+      document.querySelectorAll('[data-copy]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          const text = btn.getAttribute('data-copy');
+          if (!text) return;
+          try {
+            await copyText(text);
+            const label = btn.querySelector('.cmd-copy');
+            btn.classList.add('is-copied');
+            if (label) label.textContent = 'Copied!';
+            setTimeout(function () {
+              btn.classList.remove('is-copied');
+              if (label) label.textContent = 'Copy';
+            }, 1400);
+          } catch (_) {}
+        });
+      });
+
+      runScan();
+    })();
+  </script>
 </body>
 </html>
