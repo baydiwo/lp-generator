@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>Bintangku.app — Ekosistem Belajar Mandiri 10 Menit Sehari (BintangMatika &amp; Tasmi)</title>
+  <meta name="description" content="Bintangku.app menghadirkan BintangMatika untuk latihan matematika SD mandiri dan Tasmi untuk murojaah Al-Qur'an 30 juz. Dirancang ringan 10 menit sehari, bebas iklan, dan nyaman untuk keluarga." />
+
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+
+  <!-- Compiled Tailwind & Custom CSS (Otomatis di-inject saat npm run build bintangkuapp-home) -->
+  <style id="compiled-tailwind">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Plus Jakarta Sans,Inter,system-ui,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{-webkit-tap-highlight-color:transparent;background-color:var(--brand-deep-navy);color:var(--brand-milky-white);overflow-x:hidden}::-moz-selection{background:var(--brand-star-yellow);color:var(--brand-deep-navy)}::selection{background:var(--brand-star-yellow);color:var(--brand-deep-navy)}.relative{position:relative}.sticky{position:sticky}.top-0{top:0}.isolate{isolation:isolate}.z-10{z-index:10}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-10{margin-bottom:2.5rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-2{margin-top:.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-4{height:1rem}.h-9{height:2.25rem}.h-full{height:100%}.min-h-\[36px\]{min-height:36px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-14{width:3.5rem}.w-4{width:1rem}.w-auto{width:auto}.w-full{width:100%}.min-w-0{min-width:0}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-10{gap:2.5rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-x-5{-moz-column-gap:1.25rem;column-gap:1.25rem}.gap-y-2{row-gap:.5rem}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-t-2{border-top-width:2px}.border-\[\#0D1B4B\]{--tw-border-opacity:1;border-color:rgb(13 27 75/var(--tw-border-opacity,1))}.border-\[\#0D1B4B\]\/10{border-color:rgba(13,27,75,.1)}.border-\[\#1A2F7A\]{--tw-border-opacity:1;border-color:rgb(26 47 122/var(--tw-border-opacity,1))}.border-\[\#5BC8F5\]\/40{border-color:rgba(91,200,245,.4)}.border-\[\#F5F4F0\]\/15{border-color:hsla(48,20%,95%,.15)}.border-\[\#F5F4F0\]\/20{border-color:hsla(48,20%,95%,.2)}.border-\[\#FFD234\]{--tw-border-opacity:1;border-color:rgb(255 210 52/var(--tw-border-opacity,1))}.border-\[\#FFD234\]\/40{border-color:rgba(255,210,52,.4)}.bg-\[\#0D1B4B\]{--tw-bg-opacity:1;background-color:rgb(13 27 75/var(--tw-bg-opacity,1))}.bg-\[\#0D1B4B\]\/90{background-color:rgba(13,27,75,.9)}.bg-\[\#1A2F7A\]{--tw-bg-opacity:1;background-color:rgb(26 47 122/var(--tw-bg-opacity,1))}.bg-\[\#5BC8F5\]{--tw-bg-opacity:1;background-color:rgb(91 200 245/var(--tw-bg-opacity,1))}.bg-\[\#5DDDB8\]{--tw-bg-opacity:1;background-color:rgb(93 221 184/var(--tw-bg-opacity,1))}.bg-\[\#F5F4F0\]{--tw-bg-opacity:1;background-color:rgb(245 244 240/var(--tw-bg-opacity,1))}.bg-\[\#FFD234\]{--tw-bg-opacity:1;background-color:rgb(255 210 52/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/60{background-color:hsla(0,0%,100%,.6)}.object-contain{-o-object-fit:contain;object-fit:contain}.object-cover{-o-object-fit:cover;object-fit:cover}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-top:0;padding-bottom:0}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-sans{font-family:Plus Jakarta Sans,Inter,system-ui,sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.16\]{line-height:1.16}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-\[\#0D1B4B\]{--tw-text-opacity:1;color:rgb(13 27 75/var(--tw-text-opacity,1))}.text-\[\#1A2F7A\]{--tw-text-opacity:1;color:rgb(26 47 122/var(--tw-text-opacity,1))}.text-\[\#5BC8F5\]{--tw-text-opacity:1;color:rgb(91 200 245/var(--tw-text-opacity,1))}.text-\[\#5DDDB8\]{--tw-text-opacity:1;color:rgb(93 221 184/var(--tw-text-opacity,1))}.text-\[\#F5F4F0\]{--tw-text-opacity:1;color:rgb(245 244 240/var(--tw-text-opacity,1))}.text-\[\#F5F4F0\]\/85{color:hsla(48,20%,95%,.85)}.text-\[\#F5F4F0\]\/90{color:hsla(48,20%,95%,.9)}.text-\[\#F97BB0\]{--tw-text-opacity:1;color:rgb(249 123 176/var(--tw-text-opacity,1))}.text-\[\#FFD234\]{--tw-text-opacity:1;color:rgb(255 210 52/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-\[0_3px_0_\#FFB800\]{--tw-shadow:0 3px 0 #ffb800;--tw-shadow-colored:0 3px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}:root{--brand-deep-navy:#0d1b4b;--brand-star-yellow:#ffd234;--brand-cosmic-blue:#1a2f7a;--brand-milky-white:#f5f4f0;--brand-golden-glow:#ffb800;--brand-sky-blue:#5bc8f5;--brand-pink:#f97bb0;--brand-purple:#a97fe8;--brand-mint:#5dddb8}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}.cosmic-sky-bg{background:radial-gradient(circle at 15% 18%,rgba(91,200,245,.16) 0,transparent 42%),radial-gradient(circle at 85% 22%,rgba(169,127,232,.18) 0,transparent 42%),linear-gradient(180deg,#0d1b4b,#142667 55%,#0d1b4b)}.hero-parallax-layer{position:absolute;inset:-12% 0;pointer-events:none;will-change:transform;transform:translateZ(0)}.cosmic-nebula-glow{background:radial-gradient(circle at 20% 25%,rgba(91,200,245,.18) 0,transparent 38%),radial-gradient(circle at 82% 28%,rgba(169,127,232,.2) 0,transparent 40%),radial-gradient(circle at 50% 80%,rgba(255,210,52,.08) 0,transparent 42%)}.cosmic-stars-far{background-image:radial-gradient(1px 1px at 25px 35px,hsla(48,20%,95%,.5),transparent),radial-gradient(1px 1px at 95px 115px,rgba(91,200,245,.45),transparent),radial-gradient(1px 1px at 175px 60px,hsla(48,20%,95%,.38),transparent),radial-gradient(1.2px 1.2px at 245px 25px,rgba(255,210,52,.35),transparent);background-size:320px 160px;opacity:.75}.cosmic-stars-mid{background-image:radial-gradient(1.8px 1.8px at 40px 55px,rgba(255,210,52,.65),transparent),radial-gradient(1.5px 1.5px at 130px 25px,hsla(48,20%,95%,.6),transparent),radial-gradient(1.8px 1.8px at 220px 95px,rgba(91,200,245,.65),transparent),radial-gradient(1.5px 1.5px at 290px 140px,rgba(249,123,176,.45),transparent);background-size:360px 180px;opacity:.85}.cosmic-stars-near{background-image:radial-gradient(2.4px 2.4px at 65px 80px,rgba(255,210,52,.85),transparent),radial-gradient(2px 2px at 195px 35px,rgba(93,221,184,.72),transparent),radial-gradient(2.2px 2.2px at 320px 120px,hsla(48,20%,95%,.78),transparent);background-size:440px 210px;opacity:.9}@keyframes twinkle-soft{0%,to{opacity:.7}50%{opacity:1}}.cosmic-stars-twinkle{animation:twinkle-soft 4.2s ease-in-out infinite}.bku-card-paper{background-color:var(--brand-milky-white)}.bku-card-paper,.bku-card-white{color:var(--brand-deep-navy);border:2.5px solid var(--brand-deep-navy);border-radius:24px;box-shadow:0 5px 0 var(--brand-deep-navy);transition:transform .18s ease,box-shadow .18s ease}.bku-card-white{background-color:#fff}.bku-card-cosmic{background-color:var(--brand-cosmic-blue);color:var(--brand-milky-white);border:2.5px solid var(--brand-deep-navy);border-radius:24px;box-shadow:0 5px 0 #071030}.bku-card-glass{background-color:rgba(26,47,122,.65);color:var(--brand-milky-white);border:1.5px solid hsla(48,20%,95%,.22);border-radius:24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}.bku-btn-primary{background-color:var(--brand-star-yellow);color:var(--brand-deep-navy);border:2.5px solid var(--brand-deep-navy);box-shadow:0 4px 0 var(--brand-golden-glow);min-height:48px;touch-action:manipulation;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease}.bku-btn-primary:hover{background-color:#ffe066;transform:translateY(-1px);box-shadow:0 5px 0 var(--brand-golden-glow)}.bku-btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-golden-glow)}.bku-btn-mint{background-color:var(--brand-mint);color:var(--brand-deep-navy);border:2.5px solid var(--brand-deep-navy);box-shadow:0 4px 0 var(--brand-deep-navy);min-height:48px;touch-action:manipulation;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease}.bku-btn-mint:hover{background-color:#79e6c7;transform:translateY(-1px)}.bku-btn-mint:active{transform:translateY(3px);box-shadow:0 1px 0 var(--brand-deep-navy)}.bku-btn-ghost{background-color:rgba(26,47,122,.7);color:var(--brand-milky-white);border:1.5px solid hsla(48,20%,95%,.28);min-height:44px;touch-action:manipulation;cursor:pointer;transition:background-color .15s ease,border-color .15s ease}.bku-btn-ghost:hover{background-color:rgba(26,47,122,.95);border-color:rgba(255,210,52,.6)}@keyframes shine-anim{0%{left:-120%;opacity:0}12%{opacity:.65}42%{left:140%;opacity:0}to{left:140%;opacity:0}}.shiny-btn{position:relative;overflow:hidden;isolation:isolate}.shiny-btn:after{content:"";position:absolute;top:0;left:-120%;width:140%;height:100%;background:linear-gradient(90deg,transparent,hsla(0,0%,100%,.55) 50%,transparent);transform:skewX(-25deg);animation:shine-anim 3.4s cubic-bezier(.4,0,.2,1) infinite;pointer-events:none;z-index:10}@keyframes float-gentle{0%,to{transform:translateZ(0)}50%{transform:translate3d(0,-5px,0)}}.float-gentle{animation:float-gentle 3.8s ease-in-out infinite}html.reveal-ready [data-reveal]{opacity:0;will-change:transform,opacity;transition-property:transform,opacity;transition-duration:.7s;transition-timing-function:cubic-bezier(.16,1,.3,1)}html.reveal-ready [data-reveal=""],html.reveal-ready [data-reveal=fade-up]{transform:translate3d(0,22px,0)}html.reveal-ready [data-reveal=zoom-in]{transform:translate3d(0,14px,0) scale(.97)}html.reveal-ready [data-reveal].is-revealed{opacity:1!important;transform:translateZ(0) scale(1)!important}html.reveal-ready [data-reveal-delay="80"]{transition-delay:80ms}html.reveal-ready [data-reveal-delay="140"]{transition-delay:.14s}html.reveal-ready [data-reveal-delay="200"]{transition-delay:.2s}@media (prefers-reduced-motion:reduce){html.reveal-ready [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}.cosmic-stars-twinkle,.float-gentle,.shiny-btn:after{animation:none!important}.hero-parallax-layer{transform:none!important}}.hover\:bg-\[\#1A2F7A\]:hover{--tw-bg-opacity:1;background-color:rgb(26 47 122/var(--tw-bg-opacity,1))}.hover\:text-\[\#FFD234\]:hover{--tw-text-opacity:1;color:rgb(255 210 52/var(--tw-text-opacity,1))}.focus-visible\:outline-none:focus-visible{outline:2px solid transparent;outline-offset:2px}.focus-visible\:ring-2:focus-visible{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus-visible\:ring-\[\#FFD234\]:focus-visible{--tw-ring-opacity:1;--tw-ring-color:rgb(255 210 52/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:mb-12{margin-bottom:3rem}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-5{gap:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-14{padding-top:3.5rem;padding-bottom:3.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xs{font-size:.75rem;line-height:1rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:col-span-6{grid-column:span 6/span 6}.lg\:mx-0{margin-left:0;margin-right:0}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:justify-start{justify-content:flex-start}.lg\:gap-8{gap:2rem}.lg\:py-20{padding-top:5rem;padding-bottom:5rem}.lg\:text-left{text-align:left}.lg\:text-4xl{font-size:2.25rem;line-height:2.5rem}.lg\:text-\[2\.85rem\]{font-size:2.85rem}}
+  </style>
+</head>
+<body class="font-sans antialiased bg-[#0D1B4B] text-[#F5F4F0]">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- ==================== 1. STICKY COSMIC HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-[#0D1B4B]/90 backdrop-blur-md border-b-2 border-[#1A2F7A]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD234] rounded-xl">
+          <span class="w-10 h-10 rounded-xl bg-[#FFD234] border-2 border-[#0D1B4B] shadow-[0_3px_0_#FFB800] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[#0D1B4B] text-2xl font-bold">auto_awesome</span>
+          </span>
+          <div class="min-w-0">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-[#F5F4F0] block leading-none" style="font-family:'Outfit',sans-serif;">Bintangku.app</span>
+            <span class="text-[11px] sm:text-xs font-bold text-[#5BC8F5] block mt-0.5 truncate">Belajar Mandiri • 10 Menit Sehari</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-bold text-[#F5F4F0]/85" aria-label="Navigasi Utama">
+          <a href="#produk" class="hover:text-[#FFD234] transition-colors py-2">Produk</a>
+          <a href="#ritme" class="hover:text-[#FFD234] transition-colors py-2">Cara Kerja</a>
+          <a href="#pembuat" class="hover:text-[#FFD234] transition-colors py-2">Tentang Kami</a>
+        </nav>
+
+        <a href="#produk" class="bku-btn-primary px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5 shrink-0">
+          <span>Lihat Aplikasi</span>
+          <span class="material-symbols-outlined text-base">arrow_downward</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- ==================== 2. ENCHANTED HERO SECTION ==================== -->
+      <section id="hero-section" class="cosmic-sky-bg relative overflow-hidden border-b-2 border-[#1A2F7A]">
+        <div class="hero-parallax-layer cosmic-nebula-glow" data-parallax-speed="0.08" aria-hidden="true"></div>
+        <div class="hero-parallax-layer cosmic-stars-far" data-parallax-speed="0.14" aria-hidden="true"></div>
+        <div class="hero-parallax-layer cosmic-stars-mid cosmic-stars-twinkle" data-parallax-speed="0.26" aria-hidden="true"></div>
+        <div class="hero-parallax-layer cosmic-stars-near" data-parallax-speed="0.4" aria-hidden="true"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+            <!-- Left Column: Brand Promise & Quick Jump -->
+            <div class="lg:col-span-6 text-center lg:text-left" data-reveal="fade-up">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#1A2F7A] border border-[#5BC8F5]/40 text-xs font-extrabold text-[#5BC8F5] mb-5">
+                <span class="material-symbols-outlined text-sm text-[#FFD234]">nights_stay</span>
+                <span>Ekosistem Edukasi Anak &amp; Keluarga</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-4xl lg:text-[2.85rem] font-extrabold text-[#F5F4F0] leading-[1.16] tracking-tight mb-5" style="font-family:'Outfit',sans-serif;">
+                Belajar Mandiri Terasa Seperti Bermain, <span class="text-[#FFD234]">Abi &amp; Ummi Tetap Tenang</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-[#F5F4F0]/90 leading-relaxed font-medium mb-7 max-w-xl mx-auto lg:mx-0">
+                Dua aplikasi interaktif dari Bintangku.app yang dirancang untuk rutinitas singkat sekitar <strong class="text-[#FFD234]">10 menit sehari</strong>: bantu anak kokoh di matematika SD lewat <strong class="text-[#5BC8F5]">BintangMatika</strong> dan jaga hafalan Al-Qur'an 30 juz lewat <strong class="text-[#5DDDB8]">Tasmi</strong>.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 mb-7">
+                <a href="#bintangmatika-card" class="bku-btn-primary shiny-btn px-5 py-3.5 rounded-2xl text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-lg">calculate</span>
+                  <span>Jelajahi BintangMatika</span>
+                </a>
+                <a href="#tasmi-card" class="bku-btn-mint px-5 py-3.5 rounded-2xl text-sm font-extrabold inline-flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-lg">menu_book</span>
+                  <span>Jelajahi Tasmi 30 Juz</span>
+                </a>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-bold text-[#5BC8F5]">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base text-[#5DDDB8]">shield</span>
+                  Bebas Iklan &amp; Tanpa Chat
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base text-[#FFD234]">payments</span>
+                  Sekali Bayar, Tanpa Langganan
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="material-symbols-outlined text-base text-[#F97BB0]">verified_user</span>
+                  Garansi 7 Hari Uang Kembali
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Column: Enchanted Dual-World Visual Preview -->
+            <div class="lg:col-span-6" data-reveal="zoom-in" data-reveal-delay="80">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
+
+                <!-- Preview World 1: BintangMatika -->
+                <div class="bku-card-cosmic p-5 flex flex-col justify-between float-gentle">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                      <img src="https://app.bintangmatika.com/android-chrome-192x192.png" alt="Logo BintangMatika" width="44" height="44" class="w-11 h-11 rounded-xl border-2 border-[#0D1B4B] bg-white object-contain" />
+                      <span class="px-2.5 py-1 rounded-full bg-[#FFD234] text-[#0D1B4B] border border-[#0D1B4B] text-[11px] font-extrabold">Kelas 3 &amp; 4 SD</span>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-[#F5F4F0] mb-1">BintangMatika</h2>
+                    <p class="text-xs text-[#5BC8F5] font-bold mb-4">Mini Game Matematika Mandiri</p>
+
+                    <!-- Mini Interactive Mockup -->
+                    <div class="rounded-2xl bg-[#0D1B4B] border border-[#F5F4F0]/20 p-3.5 text-center mb-3">
+                      <span class="text-[11px] font-bold text-[#5BC8F5] block mb-1">Misi Harian • 10 Menit</span>
+                      <div class="text-xl font-extrabold text-[#FFD234] tracking-wide mb-2">24 &times; 5 = ?</div>
+                      <div class="grid grid-cols-3 gap-1.5 text-xs font-extrabold">
+                        <span class="py-1.5 rounded-lg bg-[#1A2F7A] text-[#F5F4F0]">110</span>
+                        <span class="py-1.5 rounded-lg bg-[#5DDDB8] text-[#0D1B4B]">120</span>
+                        <span class="py-1.5 rounded-lg bg-[#1A2F7A] text-[#F5F4F0]">125</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-[#5DDDB8]">
+                    <span class="material-symbols-outlined text-sm">lightbulb</span>
+                    <span>Ada pembahasan tiap salah</span>
+                  </div>
+                </div>
+
+                <!-- Preview World 2: Tasmi -->
+                <div class="bku-card-paper p-5 flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                      <img src="https://tasmi.bintangkuapp.com/assets/logo-LMlONe0o.webp" alt="Logo Tasmi" width="90" height="36" class="h-9 w-auto object-contain" />
+                      <span class="px-2.5 py-1 rounded-full bg-[#5DDDB8] text-[#0D1B4B] border border-[#0D1B4B] text-[11px] font-extrabold">30 Juz</span>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-[#0D1B4B] mb-1">Tasmi</h2>
+                    <p class="text-xs text-[#1A2F7A] font-bold mb-4">Murojaah &amp; Peta Hafalan</p>
+
+                    <!-- Mini Mushaf & Map Mockup -->
+                    <div class="rounded-2xl bg-white border-2 border-[#0D1B4B] p-3.5 text-center mb-3">
+                      <span class="text-[11px] font-bold text-[#1A2F7A] block mb-1">Susun Ayat • Mushaf Bersih</span>
+                      <div dir="rtl" class="text-xl font-bold text-[#0D1B4B] py-1" style="font-family:'Amiri',serif;">قُلْ هُوَ ٱللَّهُ أَحَدٌ</div>
+                      <div class="flex justify-center gap-1 mt-2">
+                        <span class="px-2 py-0.5 rounded-full bg-[#5DDDB8] text-[#0D1B4B] text-[10px] font-extrabold">Kuat</span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#FFD234] text-[#0D1B4B] text-[10px] font-extrabold">Pudar</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-xs font-bold text-[#1A2F7A]">
+                    <span class="material-symbols-outlined text-sm text-[#0D1B4B]">lock</span>
+                    <span>Dashboard PIN 4 digit &amp; Offline</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. CORE PHILOSOPHY STRIP ==================== -->
+      <section class="bg-[#F5F4F0] text-[#0D1B4B] py-10 sm:py-14 px-4 sm:px-6 border-b-2 border-[#0D1B4B]">
+        <div class="max-w-5xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5" data-reveal="fade-up">
+            <div class="bku-card-white p-5 flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-[#FFD234] border-2 border-[#0D1B4B] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[#0D1B4B] text-2xl">schedule</span>
+              </span>
+              <div>
+                <h3 class="font-extrabold text-base text-[#0D1B4B] mb-1">Cukup ~10 Menit Sehari</h3>
+                <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">Sesi singkat yang menjaga konsistensi anak tanpa memicu kelelahan atau drama di rumah.</p>
+              </div>
+            </div>
+
+            <div class="bku-card-white p-5 flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-[#5DDDB8] border-2 border-[#0D1B4B] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[#0D1B4B] text-2xl">verified_user</span>
+              </span>
+              <div>
+                <h3 class="font-extrabold text-base text-[#0D1B4B] mb-1">Ruang Aman untuk Anak</h3>
+                <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">Bebas iklan, bebas pembelian dalam aplikasi yang menjebak, dan bebas ruang chat.</p>
+              </div>
+            </div>
+
+            <div class="bku-card-white p-5 flex items-start gap-3.5">
+              <span class="w-11 h-11 rounded-xl bg-[#5BC8F5] border-2 border-[#0D1B4B] flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[#0D1B4B] text-2xl">payments</span>
+              </span>
+              <div>
+                <h3 class="font-extrabold text-base text-[#0D1B4B] mb-1">Sekali Bayar, Tanpa Langganan</h3>
+                <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">Biaya transparan di awal dan dilindungi garansi 7 hari uang kembali sesuai ketentuan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. FLAGSHIP PRODUCTS SHOWCASE ==================== -->
+      <section id="produk" class="bg-[#0D1B4B] py-14 sm:py-20 px-4 sm:px-6 border-b-2 border-[#1A2F7A]">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12" data-reveal="fade-up">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1A2F7A] border border-[#FFD234]/40 text-xs font-extrabold text-[#FFD234] uppercase tracking-wider mb-3">
+              Dua Aplikasi Unggulan
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#F5F4F0] leading-tight mb-3" style="font-family:'Outfit',sans-serif;">
+              Pilih Pendamping Belajar yang Dibutuhkan di Rumah
+            </h2>
+            <p class="text-sm sm:text-base text-[#F5F4F0]/85 font-medium leading-relaxed">
+              Setiap aplikasi berdiri sendiri sesuai kebutuhan belajar anak — bisa diambil salah satu atau keduanya untuk melengkapi rutinitas harian.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+
+            <!-- Product 1: BintangMatika -->
+            <article id="bintangmatika-card" class="bku-card-cosmic p-6 sm:p-8 flex flex-col justify-between" data-reveal="fade-up">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div class="flex items-center gap-3">
+                    <img src="https://app.bintangmatika.com/android-chrome-192x192.png" alt="BintangMatika" width="52" height="52" class="w-13 h-13 rounded-2xl border-2 border-[#0D1B4B] bg-white object-contain shrink-0" />
+                    <div>
+                      <h3 class="text-xl sm:text-2xl font-extrabold text-[#F5F4F0]" style="font-family:'Outfit',sans-serif;">BintangMatika</h3>
+                      <p class="text-xs sm:text-sm font-bold text-[#5BC8F5]">Latihan Matematika Kelas 3 &amp; 4 SD</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#FFD234] text-[#0D1B4B] border-2 border-[#0D1B4B] text-xs font-extrabold">
+                    Rp94.000 / Kelas
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base text-[#F5F4F0]/90 font-medium leading-relaxed mb-5">
+                  Bantu anak berlatih matematika SD secara mandiri sekitar 10 menit sehari lewat mini games yang interaktif, tanpa membuat Abi dan Ummi harus menjadi guru dadakan setiap malam.
+                </p>
+
+                <ul class="space-y-2.5 text-sm text-[#F5F4F0]/90 font-medium mb-7">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#5DDDB8] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#FFD234]">Penjelasan di Setiap Jawaban Salah:</strong> Anak langsung memahami letak kekeliruannya dan bisa mencoba lagi.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#5DDDB8] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#FFD234]">Format Mini Game:</strong> Mengubah latihan soal yang membosankan menjadi misi harian yang ringan.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#5DDDB8] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#FFD234]">Sekali Bayar:</strong> Rp94.000 untuk 1 kelas pilihan (Kelas 3 atau 4 SD) + diskon 50% untuk kelas berikutnya.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t border-[#F5F4F0]/15">
+                <a href="https://bintangmatika.com/app-tema-1" data-lp="true" class="bku-btn-primary shiny-btn w-full py-3.5 px-5 rounded-2xl text-sm sm:text-base font-extrabold inline-flex items-center justify-center gap-2">
+                  <span>Pelajari BintangMatika &mdash; Rp94.000</span>
+                  <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Product 2: Tasmi -->
+            <article id="tasmi-card" class="bku-card-paper p-6 sm:p-8 flex flex-col justify-between" data-reveal="fade-up" data-reveal-delay="80">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                  <div class="flex items-center gap-3">
+                    <img src="https://tasmi.bintangkuapp.com/assets/logo-LMlONe0o.webp" alt="Tasmi" width="110" height="44" class="h-11 w-auto object-contain shrink-0" />
+                    <div>
+                      <h3 class="text-xl sm:text-2xl font-extrabold text-[#0D1B4B]" style="font-family:'Outfit',sans-serif;">Tasmi</h3>
+                      <p class="text-xs sm:text-sm font-bold text-[#1A2F7A]">Permainan Murojaah Al-Qur'an 30 Juz</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#5DDDB8] text-[#0D1B4B] border-2 border-[#0D1B4B] text-xs font-extrabold">
+                    Rp99.000 • 30 Juz
+                  </span>
+                </div>
+
+                <p class="text-sm sm:text-base text-[#1A2F7A] font-medium leading-relaxed mb-5">
+                  Bantu menjaga hafalan lama anak agar tetap kokoh dengan memetakan surah yang mulai melemah dan menambalnya lewat permainan susun ayat di mushaf yang tenang.
+                </p>
+
+                <ul class="space-y-2.5 text-sm text-[#1A2F7A] font-medium mb-7">
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#0D1B4B] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#0D1B4B]">Peta Hafalan &amp; Tambal ~10 Menit:</strong> Lihat status surah (Kuat, Mulai Pudar, Perlu ditambal) lalu tutup sesi dengan sapaan <em>Cukup Hari Ini</em>.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#0D1B4B] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#0D1B4B]">Susun Ayat L1/L2 &amp; Susun Arti 4 Bahasa:</strong> Dilengkapi Mushaf Standar Indonesia dengan <em>pinch-zoom</em> serta mode gelap atau terang.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="material-symbols-outlined text-[#0D1B4B] text-lg shrink-0 mt-0.5">check_circle</span>
+                    <span><strong class="text-[#0D1B4B]">Dashboard PIN 4 Digit &amp; Bisa Offline:</strong> Pantau 10 ayat/kata tersulit, dukung hingga 2 profil baru, dan sinkron lintas perangkat.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="pt-4 border-t-2 border-[#0D1B4B]/10">
+                <a href="https://bintangkuapp.com/tasmi-tema-1" data-lp="true" class="bku-btn-mint shiny-btn w-full py-3.5 px-5 rounded-2xl text-sm sm:text-base font-extrabold inline-flex items-center justify-center gap-2">
+                  <span>Pelajari Tasmi 30 Juz &mdash; Rp99.000</span>
+                  <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. FAMILY DAILY RHYTHM ==================== -->
+      <section id="ritme" class="bg-[#F5F4F0] text-[#0D1B4B] py-14 sm:py-18 px-4 sm:px-6 border-b-2 border-[#0D1B4B]">
+        <div class="max-w-5xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-10" data-reveal="fade-up">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1A2F7A] text-[#FFD234] text-xs font-extrabold uppercase tracking-wider mb-3">
+              Ritme Harian Keluarga
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0D1B4B] leading-tight" style="font-family:'Outfit',sans-serif;">
+              Tiga Langkah Sederhana Tanpa Menambah Beban Orang Tua
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5" data-reveal="fade-up" data-reveal-delay="80">
+            <div class="bku-card-white p-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#5BC8F5] text-[#0D1B4B] border-2 border-[#0D1B4B] text-xs font-extrabold mb-3">Langkah 1</span>
+              <h3 class="font-extrabold text-lg text-[#0D1B4B] mb-2">Buka Selama 10 Menit</h3>
+              <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">
+                Anak memilih sesi singkat setelah sekolah atau bakda Magrib tanpa timer yang bikin panik.
+              </p>
+            </div>
+
+            <div class="bku-card-white p-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FFD234] text-[#0D1B4B] border-2 border-[#0D1B4B] text-xs font-extrabold mb-3">Langkah 2</span>
+              <h3 class="font-extrabold text-lg text-[#0D1B4B] mb-2">Berlatih dengan Umpan Balik</h3>
+              <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">
+                Saat keliru, aplikasi langsung memandu dengan pembahasan atau petunjuk sehingga anak tidak macet.
+              </p>
+            </div>
+
+            <div class="bku-card-white p-6">
+              <span class="inline-block px-3 py-1 rounded-full bg-[#5DDDB8] text-[#0D1B4B] border-2 border-[#0D1B4B] text-xs font-extrabold mb-3">Langkah 3</span>
+              <h3 class="font-extrabold text-lg text-[#0D1B4B] mb-2">Abi &amp; Ummi Pantau Progres</h3>
+              <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">
+                Perkembangan tersimpan rapi di akun, aman lintas perangkat, dan tidak menghukum jika sempat libur.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. AUTHOR SECTION (DI BALIK BINTANGKU) ==================== -->
+      <section id="pembuat" class="cosmic-sky-bg py-14 sm:py-18 px-4 sm:px-6 border-b-2 border-[#1A2F7A]">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-8" data-reveal="fade-up">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1A2F7A] border border-[#5BC8F5]/40 text-[#5BC8F5] text-xs font-extrabold uppercase tracking-wider mb-3">
+              Di Balik Bintangku.app
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F5F4F0] leading-tight" style="font-family:'Outfit',sans-serif;">
+              Dibangun dari Kebutuhan Rumah yang Sama
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5" data-reveal="fade-up" data-reveal-delay="80">
+            <!-- Card: Bayu -->
+            <div class="bku-card-paper flex flex-col overflow-hidden">
+              <div class="p-5 sm:p-6 flex-1">
+                <div class="flex items-start gap-4 mb-4">
+                  <div class="w-14 h-14 rounded-full border-2 border-[#FFD234] overflow-hidden shrink-0 bg-[#0D1B4B]">
+                    <img src="https://cdn.scalev.com/uploads/1795958433/f0lfDN0WculxeSz_mIIWOQ/1795958432805-IMG_20250127_120632.webp" alt="Bayu Adi Wibowo" width="56" height="56" class="w-full h-full object-cover block" loading="lazy" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span class="inline-flex items-center gap-1 bg-[#0D1B4B] text-[#FFD234] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+                      <span class="material-symbols-outlined text-xs">code</span>
+                      15 Tahun Pengalaman
+                    </span>
+                    <h3 class="font-extrabold text-[#0D1B4B] text-base leading-tight">Bayu Adi Wibowo</h3>
+                    <p class="text-xs text-[#1A2F7A] font-semibold mt-0.5">Software Developer &middot; Pembuat Bintangku.app</p>
+                  </div>
+                </div>
+                <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">
+                  <strong class="text-[#0D1B4B]">Halo, aku Bayu.</strong> BintangMatika dan Tasmi kami bangun dari kebutuhan di rumah &mdash; agar aplikasinya ringan, aman tanpa iklan, dan membantu anak membangun kebiasaan belajar serta murojaah sekitar 10 menit sehari tanpa drama.
+                </p>
+              </div>
+              <div class="border-t-2 border-[#0D1B4B]/10 px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#1A2F7A] font-semibold bg-white/60">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-sm text-[#0D1B4B]">verified_user</span>
+                  <span>Fokus: <strong class="text-[#0D1B4B]">Teknologi &amp; Performa Aplikasi</strong></span>
+                </div>
+                <a href="https://instagram.com/baydiwo" target="_blank" rel="noopener noreferrer" aria-label="Instagram @baydiwo" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#0D1B4B] text-[#FFD234] font-extrabold hover:bg-[#1A2F7A] transition-colors">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>@baydiwo</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Card: Reston -->
+            <div class="bku-card-paper flex flex-col overflow-hidden">
+              <div class="p-5 sm:p-6 flex-1">
+                <div class="flex items-start gap-4 mb-4">
+                  <div class="w-14 h-14 rounded-full border-2 border-[#FFD234] overflow-hidden shrink-0 bg-[#0D1B4B]">
+                    <img src="https://cdn.scalev.com/uploads/1796196067/ujnMJaUr_cOSOXkXVqHPZA/1796196067669-WhatsApp-Image-2026-12-01-at-09.27.30.webp" alt="Reston Feliciano S" width="56" height="56" class="w-full h-full object-cover block" loading="lazy" />
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <span class="inline-flex items-center gap-1 bg-[#0D1B4B] text-[#FFD234] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1.5">
+                      <span class="material-symbols-outlined text-xs">palette</span>
+                      10+ Tahun Pengalaman
+                    </span>
+                    <h3 class="font-extrabold text-[#0D1B4B] text-base leading-tight">Reston Feliciano S</h3>
+                    <p class="text-xs text-[#1A2F7A] font-semibold mt-0.5">UI/UX Expert &middot; Pembuat Bintangku.app</p>
+                  </div>
+                </div>
+                <p class="text-sm text-[#1A2F7A] font-medium leading-relaxed">
+                  <strong class="text-[#0D1B4B]">Halo, aku Reston.</strong> Di Bintangku.app, aku merancang pengalaman belajar yang menyenangkan dan dekat dengan dunia anak &mdash; bukan sekadar menghafal, tapi bermain, mencoba lagi saat salah, dan bangga saat berhasil.
+                </p>
+              </div>
+              <div class="border-t-2 border-[#0D1B4B]/10 px-5 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#1A2F7A] font-semibold bg-white/60">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-sm text-[#0D1B4B]">verified_user</span>
+                  <span>Fokus: <strong class="text-[#0D1B4B]">Desain Pengalaman Belajar Anak</strong></span>
+                </div>
+                <a href="https://www.instagram.com/aslifeliciano/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @aslifeliciano" class="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full bg-[#0D1B4B] text-[#FFD234] font-extrabold hover:bg-[#1A2F7A] transition-colors">
+                  <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                  <span>@aslifeliciano</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== 7. FOOTER ==================== -->
+    <footer class="bg-[#0D1B4B] py-8 px-4 text-center text-xs sm:text-sm text-[#5BC8F5] font-semibold">
+      <div class="max-w-5xl mx-auto">
+        <p class="text-[#F5F4F0] font-extrabold mb-1">Bintangku.app &mdash; BintangMatika &amp; Tasmi</p>
+        <p>
+          <a href="https://bintangkuapp.com" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#FFD234] transition-colors">bintangkuapp.com</a>
+          &bull; Garansi 7 Hari Uang Kembali
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC, TRACKING & SCALEV RUNTIME ==================== -->
+  <script>
+    var LP_CONFIG = {
+      currency: 'IDR',
+      navigationDelay: 800
+    };
+
+    function getScalevData() {
+      try {
+        if (window.Scalev && window.Scalev.data && typeof window.Scalev.data.get === 'function') {
+          return window.Scalev.data.get();
+        }
+      } catch (e) {
+        console.warn('[LP Tracking] Scalev.data.get() failed:', e.message);
+      }
+      return { page: {}, store: null };
+    }
+
+    function trackScalevAnalytics(provider, payload) {
+      return new Promise(function (resolve) {
+        try {
+          if (window.Scalev && window.Scalev.analytics && typeof window.Scalev.analytics.track === 'function') {
+            window.Scalev.analytics.track(provider, payload)
+              .then(function (result) { resolve(result); })
+              .catch(function (err) {
+                console.warn('[LP Tracking] Scalev analytics.track rejected:', err.message);
+                resolve(null);
+              });
+          } else {
+            resolve(null);
+          }
+        } catch (e) {
+          console.warn('[LP Tracking] Scalev analytics.track threw:', e.message);
+          resolve(null);
+        }
+      });
+    }
+
+    function buildUrlWithUtm(baseUrl) {
+      try {
+        var currentParams = new URLSearchParams(window.location.search);
+        var destUrl = new URL(baseUrl);
+        var forwardKeys = [
+          'utm_source', 'utm_medium', 'utm_campaign',
+          'utm_content', 'utm_term',
+          'fbclid', 'gclid', 'ttclid', 'kwclid', 'sclid',
+          'ref', 'source', 'discount_code'
+        ];
+
+        currentParams.forEach(function (value, key) {
+          var lowerKey = key.toLowerCase();
+          var isForwardable = forwardKeys.indexOf(lowerKey) !== -1
+            || lowerKey.indexOf('utm_') === 0
+            || lowerKey.slice(-4) === 'clid';
+
+          if (isForwardable && value && !destUrl.searchParams.has(key)) {
+            destUrl.searchParams.set(key, value);
+          }
+        });
+
+        if (!destUrl.searchParams.has('utm_term')) {
+          var detectedLp = (window.location.pathname.split('/').filter(Boolean).pop() || '').replace(/\.[^/.]+$/, '') || 'bintangkuapp-home';
+          destUrl.searchParams.set('utm_term', detectedLp);
+        }
+
+        return destUrl.toString();
+      } catch (e) {
+        return baseUrl;
+      }
+    }
+
+    function handleCtaClick(e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      var link = e.currentTarget;
+      var baseUrl = link.getAttribute('href');
+      var destinationUrl = buildUrlWithUtm(baseUrl);
+      getScalevData();
+
+      var addToCartPayload = {
+        content_ids: [link.getAttribute('data-variant') || 'bintangku-app'],
+        content_type: 'product',
+        content_name: link.getAttribute('data-product') || 'Bintangku.app',
+        value: parseInt(link.getAttribute('data-price') || '0', 10),
+        currency: LP_CONFIG.currency
+      };
+
+      trackScalevAnalytics('facebook', {
+        events: [{ eventName: 'AddToCart', parameters: addToCartPayload }]
+      });
+
+      try {
+        if (typeof fbq === 'function') {
+          fbq('track', 'AddToCart', addToCartPayload);
+        }
+      } catch (fbqErr) {}
+
+      setTimeout(function () {
+        window.location.href = destinationUrl;
+      }, LP_CONFIG.navigationDelay);
+    }
+
+    function bindCtaLinks() {
+      var ctaLinks = document.querySelectorAll('a[data-cta="checkout"]');
+      ctaLinks.forEach(function (link) {
+        link.removeEventListener('click', handleCtaClick);
+        link.addEventListener('click', handleCtaClick);
+      });
+
+      var lpLinks = document.querySelectorAll('a[data-lp="true"]');
+      lpLinks.forEach(function (link) {
+        var baseUrl = link.getAttribute('href');
+        if (baseUrl) {
+          link.setAttribute('href', buildUrlWithUtm(baseUrl));
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindCtaLinks);
+    } else {
+      bindCtaLinks();
+    }
+
+    (function initScrollReveal() {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      } catch (e) {}
+
+      var revealElements = document.querySelectorAll('[data-reveal]');
+      if (!revealElements.length || !('IntersectionObserver' in window)) return;
+
+      document.documentElement.classList.add('reveal-ready');
+      var revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+
+      revealElements.forEach(function (el) { revealObserver.observe(el); });
+    })();
+
+    (function initHeroParallax() {
+      try {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      } catch (e) {}
+
+      var hero = document.getElementById('hero-section');
+      if (!hero) return;
+      var layers = hero.querySelectorAll('[data-parallax-speed]');
+      if (!layers.length) return;
+
+      var ticking = false;
+      function updateParallax() {
+        ticking = false;
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var heroHeight = hero.offsetHeight || 800;
+        if (scrollY > heroHeight + 120) return;
+
+        for (var i = 0; i < layers.length; i++) {
+          var speed = parseFloat(layers[i].getAttribute('data-parallax-speed')) || 0;
+          var offsetY = Math.round(scrollY * speed * 10) / 10;
+          layers[i].style.transform = 'translate3d(0, ' + offsetY + 'px, 0)';
+        }
+      }
+
+      window.addEventListener('scroll', function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateParallax);
+        }
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
