@@ -65,6 +65,62 @@
   background-size: 260px 140px;
 }
 
+/* Multi-layer Hero Parallax Starfield */
+.hero-parallax-layer {
+  position: absolute;
+  inset: -12% 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.cosmic-stars-far {
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, rgba(245, 244, 240, 0.5), transparent),
+    radial-gradient(1px 1px at 95px 115px, rgba(91, 200, 245, 0.45), transparent),
+    radial-gradient(1px 1px at 175px 60px, rgba(245, 244, 240, 0.38), transparent),
+    radial-gradient(1.2px 1.2px at 245px 25px, rgba(255, 210, 52, 0.35), transparent),
+    radial-gradient(1px 1px at 310px 95px, rgba(245, 244, 240, 0.4), transparent);
+  background-size: 340px 160px;
+  opacity: 0.75;
+}
+
+.cosmic-stars-mid {
+  background-image:
+    radial-gradient(1.8px 1.8px at 40px 55px, rgba(255, 210, 52, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 130px 25px, rgba(245, 244, 240, 0.6), transparent),
+    radial-gradient(1.8px 1.8px at 220px 95px, rgba(91, 200, 245, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 290px 140px, rgba(249, 123, 176, 0.45), transparent);
+  background-size: 360px 180px;
+  opacity: 0.85;
+}
+
+.cosmic-stars-near {
+  background-image:
+    radial-gradient(2.5px 2.5px at 65px 80px, rgba(255, 210, 52, 0.85), transparent),
+    radial-gradient(2px 2px at 195px 35px, rgba(93, 221, 184, 0.7), transparent),
+    radial-gradient(2.2px 2.2px at 320px 120px, rgba(245, 244, 240, 0.75), transparent),
+    radial-gradient(2px 2px at 410px 65px, rgba(91, 200, 245, 0.75), transparent);
+  background-size: 460px 210px;
+  opacity: 0.9;
+}
+
+.cosmic-nebula-glow {
+  background:
+    radial-gradient(circle at 16% 24%, rgba(91, 200, 245, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 84% 32%, rgba(169, 127, 232, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 52% 82%, rgba(255, 210, 52, 0.08) 0%, transparent 40%);
+}
+
+@keyframes twinkle-soft {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.cosmic-stars-twinkle {
+  animation: twinkle-soft 4.2s ease-in-out infinite;
+}
+
 /* 2D Chibi Cosmic Tactile Surfaces (Brandkit Section 4 & 5) */
 .tasmi-card-paper {
   background-color: var(--brand-milky-white);
@@ -326,7 +382,11 @@ html.reveal-ready [data-reveal-delay="300"] { transition-delay: 300ms; }
     transition: none !important;
   }
   .shiny-btn::after,
-  .float-gentle {
+  .float-gentle,
+  .cosmic-stars-twinkle {
     animation: none !important;
+  }
+  .hero-parallax-layer {
+    transform: none !important;
   }
 }
