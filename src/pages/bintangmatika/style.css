@@ -546,3 +546,19 @@ html.reveal-ready [data-reveal-delay="300"] { transition-delay: 300ms; }
     display: none !important;
   }
 }
+
+/* Guarantee section — responsive badge panel */
+.bm-guarantee-badge-panel {
+  padding: 28px 24px;
+  border-bottom: 1px solid rgba(255,210,52,0.18);
+}
+@media (min-width: 640px) {
+  .bm-guarantee-badge-panel {
+    padding: 24px 28px;
+    border-bottom: none;
+    border-right: 1px solid rgba(255,210,52,0.18);
+  }
+  .sm-guarantee-body {
+    padding: 36px 40px !important;
+  }
+}
