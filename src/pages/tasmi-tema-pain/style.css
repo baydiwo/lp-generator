@@ -1,0 +1,439 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   TASMI BY BINTANGKU.APP — 2D CHIBI COSMIC DESIGN SYSTEM
+   Ref: docs/tasmi/brandkit.md
+   ========================================================================== */
+:root {
+  /* Primary Palette */
+  --brand-deep-navy: #0D1B4B;
+  --brand-star-yellow: #FFD234;
+  --brand-cosmic-blue: #1A2F7A;
+  --brand-milky-white: #F5F4F0;
+  --brand-golden-glow: #FFB800;
+
+  /* Supporting Palette */
+  --brand-sky-blue: #5BC8F5;
+  --brand-pink: #F97BB0;
+  --brand-purple: #A97FE8;
+  --brand-mint: #5DDDB8;
+  --brand-orange: #FF8C42;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--brand-deep-navy);
+    color: var(--brand-milky-white);
+    overflow-x: hidden;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3 {
+    font-family: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  ::selection {
+    background: var(--brand-star-yellow);
+    color: var(--brand-deep-navy);
+  }
+}
+
+/* Titles only — Fredoka */
+.font-display,
+.font-heading {
+  font-family: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Product screenshot proof cards */
+.tasmi-shot {
+  margin: 0;
+  background: var(--brand-milky-white);
+  border: 2.5px solid var(--brand-deep-navy);
+  border-radius: 22px;
+  box-shadow: 0 5px 0 var(--brand-deep-navy);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.tasmi-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  background: #091336;
+}
+.tasmi-shot figcaption {
+  padding: 0.65rem 0.75rem 0.8rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--brand-deep-navy);
+  text-align: center;
+  border-top: 2px solid rgba(13, 27, 75, 0.12);
+}
+@media (min-width: 640px) {
+  .tasmi-shot figcaption {
+    font-size: 0.875rem;
+    padding: 0.75rem 0.9rem 0.9rem;
+  }
+}
+
+/* Cosmic Sky Background & Subtle Starfield */
+.cosmic-sky-bg {
+  background: radial-gradient(circle at 18% 12%, rgba(91, 200, 245, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 82% 20%, rgba(169, 127, 232, 0.16) 0%, transparent 40%),
+    linear-gradient(180deg, #0D1B4B 0%, #142667 52%, #0D1B4B 100%);
+}
+
+.cosmic-stars {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, rgba(245, 244, 240, 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 90px 80px, rgba(255, 210, 52, 0.45), transparent),
+    radial-gradient(1px 1px at 160px 45px, rgba(91, 200, 245, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 230px 110px, rgba(245, 244, 240, 0.35), transparent);
+  background-size: 260px 140px;
+}
+
+/* Multi-layer Hero Parallax Starfield */
+.hero-parallax-layer {
+  position: absolute;
+  inset: -12% 0;
+  pointer-events: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.cosmic-stars-far {
+  background-image:
+    radial-gradient(1px 1px at 25px 35px, rgba(245, 244, 240, 0.5), transparent),
+    radial-gradient(1px 1px at 95px 115px, rgba(91, 200, 245, 0.45), transparent),
+    radial-gradient(1px 1px at 175px 60px, rgba(245, 244, 240, 0.38), transparent),
+    radial-gradient(1.2px 1.2px at 245px 25px, rgba(255, 210, 52, 0.35), transparent),
+    radial-gradient(1px 1px at 310px 95px, rgba(245, 244, 240, 0.4), transparent);
+  background-size: 340px 160px;
+  opacity: 0.75;
+}
+
+.cosmic-stars-mid {
+  background-image:
+    radial-gradient(1.8px 1.8px at 40px 55px, rgba(255, 210, 52, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 130px 25px, rgba(245, 244, 240, 0.6), transparent),
+    radial-gradient(1.8px 1.8px at 220px 95px, rgba(91, 200, 245, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 290px 140px, rgba(249, 123, 176, 0.45), transparent);
+  background-size: 360px 180px;
+  opacity: 0.85;
+}
+
+.cosmic-stars-near {
+  background-image:
+    radial-gradient(2.5px 2.5px at 65px 80px, rgba(255, 210, 52, 0.85), transparent),
+    radial-gradient(2px 2px at 195px 35px, rgba(93, 221, 184, 0.7), transparent),
+    radial-gradient(2.2px 2.2px at 320px 120px, rgba(245, 244, 240, 0.75), transparent),
+    radial-gradient(2px 2px at 410px 65px, rgba(91, 200, 245, 0.75), transparent);
+  background-size: 460px 210px;
+  opacity: 0.9;
+}
+
+.cosmic-nebula-glow {
+  background:
+    radial-gradient(circle at 16% 24%, rgba(91, 200, 245, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 84% 32%, rgba(169, 127, 232, 0.18) 0%, transparent 42%),
+    radial-gradient(circle at 52% 82%, rgba(255, 210, 52, 0.08) 0%, transparent 40%);
+}
+
+@keyframes twinkle-soft {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.cosmic-stars-twinkle {
+  animation: twinkle-soft 4.2s ease-in-out infinite;
+}
+
+/* 2D Chibi Cosmic Tactile Surfaces (Brandkit Section 4 & 5) */
+.tasmi-card-paper {
+  background-color: var(--brand-milky-white);
+  color: var(--brand-deep-navy);
+  border: 2.5px solid var(--brand-deep-navy);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--brand-deep-navy);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tasmi-card-cosmic {
+  background-color: var(--brand-cosmic-blue);
+  color: var(--brand-milky-white);
+  border: 2.5px solid var(--brand-deep-navy);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 #071030;
+}
+
+.tasmi-card-glass {
+  background-color: rgba(26, 47, 122, 0.72);
+  color: var(--brand-milky-white);
+  border: 1.5px solid rgba(245, 244, 240, 0.22);
+  border-radius: 24px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.tasmi-card-highlight {
+  background-color: var(--brand-star-yellow);
+  color: var(--brand-deep-navy);
+  border: 2.5px solid var(--brand-deep-navy);
+  border-radius: 24px;
+  box-shadow: 0 5px 0 var(--brand-golden-glow);
+}
+
+/* Tactile Buttons (Brandkit Section 5.1) */
+.tasmi-btn-primary {
+  background-color: var(--brand-star-yellow);
+  color: var(--brand-deep-navy);
+  border: 2.5px solid var(--brand-deep-navy);
+  box-shadow: 0 4px 0 var(--brand-golden-glow);
+  min-height: 48px;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+.tasmi-btn-primary:hover {
+  background-color: #ffe066;
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--brand-golden-glow);
+}
+.tasmi-btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--brand-golden-glow);
+}
+
+.tasmi-btn-secondary {
+  background-color: var(--brand-mint);
+  color: var(--brand-deep-navy);
+  border: 2.5px solid var(--brand-deep-navy);
+  box-shadow: 0 4px 0 var(--brand-deep-navy);
+  min-height: 44px;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.tasmi-btn-secondary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--brand-deep-navy);
+}
+
+.tasmi-btn-default {
+  background-color: var(--brand-milky-white);
+  color: var(--brand-deep-navy);
+  border: 2px solid var(--brand-deep-navy);
+  box-shadow: 0 3px 0 var(--brand-deep-navy);
+  min-height: 44px;
+  touch-action: manipulation;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+.tasmi-btn-default:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--brand-deep-navy);
+}
+
+.tasmi-btn-glass {
+  background-color: rgba(26, 47, 122, 0.65);
+  color: var(--brand-milky-white);
+  border: 1px solid rgba(245, 244, 240, 0.24);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  min-height: 44px;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+/* Tactile Word Tile (Susun Ayat Preview) */
+.tasmi-word-tile {
+  background-color: var(--brand-milky-white);
+  color: var(--brand-deep-navy);
+  border: 2px solid var(--brand-deep-navy);
+  box-shadow: 0 3px 0 var(--brand-deep-navy);
+  border-radius: 14px;
+  min-height: 44px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.tasmi-word-tile-active {
+  background-color: rgba(93, 221, 184, 0.22);
+  border: 2px solid var(--brand-deep-navy);
+  box-shadow: 0 3px 0 var(--brand-mint);
+}
+
+/* Shimmer CTA Button Animation */
+@keyframes shine-anim {
+  0% {
+    left: -120%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.65;
+  }
+  42% {
+    left: 140%;
+    opacity: 0;
+  }
+  100% {
+    left: 140%;
+    opacity: 0;
+  }
+}
+.shiny-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.shiny-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 140%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 100%
+  );
+  transform: skewX(-25deg);
+  animation: shine-anim 3.4s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Subtle Floating Animation for Cosmic Badges */
+@keyframes float-gentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+.float-gentle {
+  animation: float-gentle 3.5s ease-in-out infinite;
+}
+
+/* Accordion Rotate Icon */
+details[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+/* Mushaf Preview Theme Switch */
+.mushaf-canvas {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.mushaf-canvas.is-light {
+  background-color: var(--brand-milky-white);
+  color: var(--brand-deep-navy);
+}
+.mushaf-canvas.is-dark {
+  background-color: #091336;
+  color: var(--brand-milky-white);
+}
+
+/* Authentic Payment Badge Chips */
+.pay-chip {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  padding: 5px 8px;
+  user-select: none;
+  white-space: nowrap;
+}
+.pay-chip-qris {
+  background: #fff;
+  color: #1a1a1a;
+  border: 1.5px solid var(--brand-deep-navy);
+  font-weight: 900;
+}
+.pay-chip-qris .q-acc { color: #e60012; }
+.pay-chip-bca { background: #003688; color: #fff; font-weight: 900; }
+.pay-chip-mandiri { background: #002d62; color: #fdb813; font-weight: 900; }
+.pay-chip-bri { background: #00529c; color: #fff; font-weight: 900; }
+.pay-chip-bni { background: #f15a24; color: #fff; font-weight: 900; }
+.pay-chip-gopay { background: #00aed6; color: #fff; }
+.pay-chip-dana { background: #118eea; color: #fff; }
+.pay-chip-shopeepay { background: #ee4d2d; color: #fff; }
+
+/* ==========================================================================
+   SCROLL-REVEAL SYSTEM (GPU-ACCELERATED & A11Y-COMPLIANT)
+   ========================================================================== */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html.reveal-ready [data-reveal="fade-up"],
+html.reveal-ready [data-reveal=""] {
+  transform: translate3d(0, 22px, 0);
+}
+html.reveal-ready [data-reveal="fade-in"] {
+  transform: translate3d(0, 0, 0);
+}
+html.reveal-ready [data-reveal="zoom-in"] {
+  transform: translate3d(0, 14px, 0) scale(0.97);
+}
+html.reveal-ready [data-reveal="fade-right"] {
+  transform: translate3d(-20px, 0, 0);
+}
+html.reveal-ready [data-reveal="fade-left"] {
+  transform: translate3d(20px, 0, 0);
+}
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+html.reveal-ready [data-reveal-delay="50"]  { transition-delay: 50ms; }
+html.reveal-ready [data-reveal-delay="100"] { transition-delay: 100ms; }
+html.reveal-ready [data-reveal-delay="150"] { transition-delay: 150ms; }
+html.reveal-ready [data-reveal-delay="200"] { transition-delay: 200ms; }
+html.reveal-ready [data-reveal-delay="250"] { transition-delay: 250ms; }
+html.reveal-ready [data-reveal-delay="300"] { transition-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .shiny-btn::after,
+  .float-gentle,
+  .cosmic-stars-twinkle {
+    animation: none !important;
+  }
+  .hero-parallax-layer {
+    transform: none !important;
+  }
+}
