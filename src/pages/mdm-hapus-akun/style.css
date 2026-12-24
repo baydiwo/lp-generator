@@ -170,10 +170,8 @@ main > section {
   padding-block: var(--space-section);
 }
 .facets {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='none'%3E%3Cg fill='%2307143F' fill-opacity='.1'%3E%3Cpath d='M0 0h420L130 330Z'/%3E%3Cpath d='M0 420 330 700 0 800Z'/%3E%3Cpath d='M760 0h440v360Z'/%3E%3Cpath d='M1200 460v340H840Z'/%3E%3Cpath d='m430 800 190-330 170 330Z'/%3E%3C/g%3E%3C/svg%3E")
-      center / 100% 100% no-repeat,
-    linear-gradient(var(--color-blue), var(--color-blue-700));
+  position: relative;
+  background: linear-gradient(var(--color-blue), var(--color-blue-700));
 }
 .skip-link {
   z-index: 20;
