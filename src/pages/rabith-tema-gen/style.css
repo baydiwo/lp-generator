@@ -1,0 +1,205 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   RABITH.APP — NAVIGATION MAP & MUSHAF PRECISION DESIGN SYSTEM
+   Palette: #0F2537 (Nav) | #0F766E (Jalur) | #D97706 (Simpul) | #DC2626 (Nyasar) | #F8FAFC (Kertas)
+   ========================================================================== */
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  background-color: #F8FAFC;
+  color: #0F2537;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #0F766E;
+  color: #FFFFFF;
+}
+
+/* Crisp Accessibility Focus Ring */
+:focus-visible {
+  outline: 2px solid #D97706;
+  outline-offset: 2px;
+}
+
+/* Cartographic Coordinate Grid Pattern (Dark Hero / Dark Sections) */
+.bg-map-grid-dark {
+  background-color: #0F2537;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(15, 118, 110, 0.24), transparent 45%),
+    radial-gradient(circle at 86% 20%, rgba(217, 119, 6, 0.16), transparent 42%),
+    linear-gradient(to right, rgba(248, 250, 252, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
+
+/* Subtle Cartographic Paper Grid (Light Sections) */
+.bg-map-grid-light {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(15, 37, 55, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 37, 55, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Diamond-Rosette Mushaf Frame Accent */
+.mushaf-frame {
+  position: relative;
+  border: 1px solid #CBD5E1;
+  box-shadow:
+    inset 0 0 0 3px #FFFFFF,
+    inset 0 0 0 4px rgba(15, 37, 55, 0.18),
+    0 12px 32px -12px rgba(15, 37, 55, 0.18);
+}
+
+/* Sharp Precision Card */
+.rabith-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 2px rgba(15, 37, 55, 0.05), 0 8px 24px -14px rgba(15, 37, 55, 0.12);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .rabith-card:hover {
+    border-color: rgba(15, 118, 110, 0.45);
+    box-shadow: 0 14px 30px -14px rgba(15, 37, 55, 0.18);
+    transform: translateY(-2px);
+  }
+}
+
+/* Dark Precision Card */
+.rabith-card-dark {
+  background: linear-gradient(180deg, rgba(22, 48, 71, 0.92) 0%, rgba(15, 37, 55, 0.96) 100%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .rabith-card-dark:hover {
+    border-color: rgba(217, 119, 6, 0.55);
+    transform: translateY(-2px);
+  }
+}
+
+/* Shimmer CTA Button (GPU-accelerated) */
+@keyframes rabith-shine {
+  0% {
+    transform: translate3d(-140%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  38% {
+    transform: translate3d(220%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+  animation: rabith-shine 3.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+/* Arabic Uthmani Text Styling */
+.arabic-verse {
+  font-family: "Amiri", "Traditional Arabic", serif;
+  direction: rtl;
+  unicode-bidi: isolate;
+  line-height: 2.05;
+}
+
+/* FAQ Accordion Chevron */
+details[open] .faq-chevron {
+  transform: rotate(180deg);
+  color: #0F766E;
+}
+
+/* Payment Chips */
+.pay-chip {
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  padding: 4px 7px;
+  user-select: none;
+  white-space: nowrap;
+}
+.pay-chip-qris { background: #FFFFFF; color: #0F2537; border: 1px solid #CBD5E1; font-weight: 900; }
+.pay-chip-bca { background: #003688; color: #FFFFFF; }
+.pay-chip-mandiri { background: #002D62; color: #FDB813; }
+.pay-chip-bni { background: #F15A24; color: #FFFFFF; }
+.pay-chip-bri { background: #00529C; color: #FFFFFF; }
+.pay-chip-bsi { background: #00A39D; color: #FFFFFF; }
+.pay-chip-gopay { background: #00AED6; color: #FFFFFF; }
+.pay-chip-ovo { background: #4C2A86; color: #FFFFFF; }
+.pay-chip-dana { background: #118EEA; color: #FFFFFF; }
+.pay-chip-shopeepay { background: #EE4D2D; color: #FFFFFF; }
+
+/* GPU-Accelerated Scroll Reveal */
+html.reveal-ready [data-reveal] {
+  opacity: 0;
+  will-change: transform, opacity;
+  transition-property: transform, opacity;
+  transition-duration: 0.65s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.reveal-ready [data-reveal="fade-up"],
+html.reveal-ready [data-reveal=""] {
+  transform: translate3d(0, 20px, 0);
+}
+
+html.reveal-ready [data-reveal="zoom-in"] {
+  transform: translate3d(0, 12px, 0) scale(0.97);
+}
+
+html.reveal-ready [data-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+html.reveal-ready [data-reveal-delay="100"] { transition-delay: 100ms; }
+html.reveal-ready [data-reveal-delay="200"] { transition-delay: 200ms; }
+html.reveal-ready [data-reveal-delay="300"] { transition-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-ready [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .cta-shimmer::after {
+    animation: none !important;
+  }
+}

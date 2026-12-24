@@ -127,6 +127,13 @@ function resolveInputCss(pageName) {
   return localStyle;
 }
 
+// Helper to resolve optional per-page tailwind.config.js
+function resolveTailwindConfig(pageName) {
+  const localConfig = path.join(PAGES_DIR, pageName, 'tailwind.config.js');
+  if (fs.existsSync(localConfig)) return localConfig;
+  return null;
+}
+
 /**
  * Inlines compiled output.css directly into index.html inside <style id="compiled-tailwind">...</style>
  * so users can directly copy-paste index.html into Scalev Custom HTML Page.
@@ -164,10 +171,15 @@ function buildPage(pageName) {
   const inputCss = resolveInputCss(pageName);
   const outputCss = path.join(PAGES_DIR, pageName, 'output.css');
   const contentGlob = path.join(PAGES_DIR, pageName, '**/*.html');
+  const localConfig = resolveTailwindConfig(pageName);
+  const configFlag = localConfig ? ` --config "${localConfig}"` : '';
 
   console.log(`📦 [${pageName}] Building output.css...`);
+  if (localConfig) {
+    console.log(`🎨 [${pageName}] Using custom tailwind.config.js`);
+  }
   execSync(
-    `npx tailwindcss -i "${inputCss}" -o "${outputCss}" --content "${contentGlob}" --minify`,
+    `npx tailwindcss -i "${inputCss}" -o "${outputCss}" --content "${contentGlob}"${configFlag} --minify`,
     { stdio: 'inherit', cwd: path.join(__dirname, '..') }
   );
   inlineCssIntoHtml(pageName);
@@ -199,7 +211,7 @@ if (action === 'create') {
   fs.mkdirSync(newPageDir, { recursive: true });
 
   if (fs.existsSync(sourceTemplateDir)) {
-    ['index.html', 'style.css'].forEach((file) => {
+    ['index.html', 'style.css', 'tailwind.config.js'].forEach((file) => {
       const srcFile = path.join(sourceTemplateDir, file);
       if (fs.existsSync(srcFile)) {
         fs.copyFileSync(srcFile, path.join(newPageDir, file));
@@ -214,6 +226,23 @@ if (action === 'create') {
       'utf-8'
     );
     console.log(`✅ Halaman "${targetPage}" berhasil dibuat!`);
+  }
+
+  // Ensure per-page tailwind.config.js exists for easy theme customization
+  const pageConfigPath = path.join(newPageDir, 'tailwind.config.js');
+  if (!fs.existsSync(pageConfigPath)) {
+    const defaultPageConfig = `/** @type {import('tailwindcss').Config} */
+module.exports = {
+  presets: [require('../../../tailwind.config.js')],
+  content: ['./**/*.html'],
+  theme: {
+    extend: {
+      // Override atau tambah theme khusus halaman ini di sini
+    },
+  },
+};
+`;
+    fs.writeFileSync(pageConfigPath, defaultPageConfig, 'utf-8');
   }
 
   // Build initial output.css and inline into index.html
@@ -257,11 +286,16 @@ if (!availablePages.includes(targetPage)) {
 const inputCss = resolveInputCss(targetPage);
 const outputCss = path.join(PAGES_DIR, targetPage, 'output.css');
 const contentGlob = path.join(PAGES_DIR, targetPage, '**/*.html');
+const localConfig = resolveTailwindConfig(targetPage);
 
 if (action === 'watch') {
   console.log(`👀 Watching page "${targetPage}" for changes...`);
   console.log(`Input:   ${inputCss}`);
-  console.log(`Output:  ${outputCss} (auto-inlined to index.html)\n`);
+  console.log(`Output:  ${outputCss} (auto-inlined to index.html)`);
+  if (localConfig) {
+    console.log(`Config:  ${localConfig}`);
+  }
+  console.log('');
 
   // Initial build + inline before starting watcher
   try {
@@ -270,11 +304,25 @@ if (action === 'watch') {
     console.warn('Initial build warning:', e.message);
   }
 
-  const child = spawn(
-    'npx',
-    ['tailwindcss', '-i', inputCss, '-o', outputCss, '--content', contentGlob, '--minify', '--watch'],
-    { stdio: 'inherit', cwd: path.join(__dirname, '..') }
-  );
+  const tailwindArgs = [
+    'tailwindcss',
+    '-i',
+    inputCss,
+    '-o',
+    outputCss,
+    '--content',
+    contentGlob,
+    '--minify',
+    '--watch',
+  ];
+  if (localConfig) {
+    tailwindArgs.push('--config', localConfig);
+  }
+
+  const child = spawn('npx', tailwindArgs, {
+    stdio: 'inherit',
+    cwd: path.join(__dirname, '..'),
+  });
 
   let debounceTimer = null;
   fs.watchFile(outputCss, { interval: 500 }, (curr, prev) => {

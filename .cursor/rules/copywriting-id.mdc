@@ -1,0 +1,45 @@
+---
+description: Standar copywriting LP Indonesia—manusiawi, relate, tanpa karakter/kata terlarang
+globs: src/pages/**/*.html,AGENTS.md
+alwaysApply: true
+---
+
+# Copywriting — Bahasa Indonesia (Landing Page)
+
+Gunakan aturan ini setiap menulis atau mengedit headline, subhead, bullet, CTA, FAQ, dan paragraf penjualan di repo ini.
+
+## Larangan keras
+
+1. **Jangan gunakan karakter em dash `—`** (U+2014). Ganti dengan koma, titik, titik dua, atau pecah jadi dua kalimat pendek.
+2. **Jangan gunakan kata `tanpa`** (dalam bentuk apa pun: Tanpa, TANPA).
+3. **Jangan gunakan kata `drama`** (termasuk variasi seperti "berdrama", "dramatis" jika bermaksud gimmick; kata deskriptif netral di luar konteks marketing boleh jika benar-benar perlu).
+
+## Prioritas nada & isi
+
+- **Relate dulu:** buka dari situasi yang Ayah/Bunda atau anak benar-benar pernah rasakan (meja belajar, penghapus habis, malu lihat tulisan sendiri, HP/tablet).
+- **Manusiawi:** kalimat seperti orang ngobrol, bukan template iklan. Hindari rantai kata sifat dan formal berlebihan.
+- **Spesifik > umum:** "huruf kecil di buku" lebih baik dari "solusi terbaik".
+- Tetap jujur: jangan testimoni atau angka fiktif (selaras `AGENTS.md`).
+
+## Review wajib sebelum final
+
+Sebelum menyerahkan copy ke user atau commit, lakukan **sweep mandiri**:
+
+1. Cari `—` di seluruh teks yang diubah → hapus/ganti.
+2. Cari `tanpa` dan `drama` (case-insensitive) → tulis ulang.
+3. Baca keras sekali: apakah terdengar seperti manusia? Ada kalimat yang kaku atau "AI"?
+4. Cek relate: apakah pembaca langsung merasa "ini cerita kami"?
+5. Panjang hero: headline cukup satu ide; subhead jelaskan mekanisme, bukan mengulang headline.
+
+## Contoh perbaikan
+
+| Hindari | Lebih baik |
+|---------|------------|
+| Latihan tangan—bukan cuma Hijaiyah | Latihan tangan. Bukan cuma soal Hijaiyah. |
+| Bebas iklan tanpa gangguan | Anak fokus belajar, layar bebas iklan |
+| Drama di meja belajar | Anak kesal, lalu menutup buku sendiri |
+| Solusi inovatif terdepan | Baru lima menit, penghapusnya sudah habis |
+
+## Hormozi & hook
+
+Hook boleh tegas dan outcome-driven, tetap patuh larangan di atas (no `—`, no `tanpa`, no `drama`). Contrarian dan callout audience tetap dipakai jika relevan.

@@ -60,9 +60,54 @@
   scrollbar-width: none;
 }
 
-/* Product screenshot proof cards */
+/* Product screenshot snap carousel (App Store style, no autoplay) */
+.tasmi-shot-carousel {
+  --shot-gap: 0.75rem;
+  --shot-width: min(72vw, 280px);
+}
+@media (min-width: 640px) {
+  .tasmi-shot-carousel {
+    --shot-gap: 1rem;
+    --shot-width: 260px;
+  }
+}
+@media (min-width: 1024px) {
+  .tasmi-shot-carousel {
+    --shot-width: 280px;
+  }
+}
+
+.tasmi-shot-shell {
+  margin-inline: -1rem;
+}
+@media (min-width: 640px) {
+  .tasmi-shot-shell {
+    margin-inline: 0;
+  }
+}
+
+.tasmi-shot-track {
+  display: flex;
+  gap: var(--shot-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: max(1rem, calc(50% - (var(--shot-width) / 2)));
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding: 0.25rem max(1rem, calc(50% - (var(--shot-width) / 2))) 0.75rem;
+  cursor: grab;
+}
+.tasmi-shot-track:active {
+  cursor: grabbing;
+}
+
 .tasmi-shot {
   margin: 0;
+  flex: 0 0 var(--shot-width);
+  width: var(--shot-width);
+  max-width: var(--shot-width);
+  scroll-snap-align: center;
   background: var(--brand-milky-white);
   border: 2.5px solid var(--brand-deep-navy);
   border-radius: 22px;
@@ -74,11 +119,14 @@
 .tasmi-shot img {
   width: 100%;
   height: auto;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
-  object-position: top center;
   display: block;
   background: #091336;
+  /* Show full phone UI including bottom navbar — no cover-crop */
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 .tasmi-shot figcaption {
   padding: 0.65rem 0.75rem 0.8rem;
@@ -93,6 +141,106 @@
   .tasmi-shot figcaption {
     font-size: 0.875rem;
     padding: 0.75rem 0.9rem 0.9rem;
+  }
+}
+
+.tasmi-shot-nav {
+  display: none;
+  position: absolute;
+  top: 50%;
+  z-index: 20;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--brand-deep-navy);
+  background: var(--brand-star-yellow);
+  color: var(--brand-deep-navy);
+  box-shadow: 0 3px 0 var(--brand-deep-navy);
+  cursor: pointer;
+  transition: background-color 200ms ease, transform 150ms ease;
+}
+.tasmi-shot-nav:hover {
+  background: var(--brand-golden-glow);
+}
+.tasmi-shot-nav:active {
+  transform: translateY(-50%) scale(0.94);
+}
+.tasmi-shot-nav:focus-visible {
+  outline: 3px solid var(--brand-sky-blue);
+  outline-offset: 2px;
+}
+.tasmi-shot-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  box-shadow: none;
+  pointer-events: none;
+}
+.tasmi-shot-nav--prev {
+  left: 0;
+}
+.tasmi-shot-nav--next {
+  right: 0;
+}
+.tasmi-shot-nav .material-symbols-outlined {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+@media (min-width: 640px) {
+  .tasmi-shot-nav {
+    display: inline-flex;
+  }
+  .tasmi-shot-shell {
+    padding-inline: 2.75rem;
+  }
+}
+
+.tasmi-shot-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+.tasmi-shot-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -18px;
+  padding: 18px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+.tasmi-shot-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: rgba(245, 244, 240, 0.35);
+  transition: width 200ms ease, background-color 200ms ease;
+}
+.tasmi-shot-dot.is-active::after {
+  width: 22px;
+  background: var(--brand-star-yellow);
+}
+.tasmi-shot-dot:focus-visible {
+  outline: 2px solid var(--brand-sky-blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tasmi-shot-track {
+    scroll-behavior: auto;
   }
 }
 

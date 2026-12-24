@@ -1,0 +1,73 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  presets: [require('../../../tailwind.config.js')],
+  content: ['./**/*.html'],
+  theme: {
+    extend: {
+      colors: {
+        nav: {
+          50: '#f1f5f9',
+          100: '#e2e8f0',
+          200: '#cbd5e1',
+          300: '#94a3b8',
+          400: '#64748b',
+          500: '#334155',
+          600: '#1e3a52',
+          700: '#163047',
+          800: '#0f2537',
+          900: '#0a1926',
+          950: '#06111b',
+          DEFAULT: '#0F2537',
+        },
+        jalur: {
+          50: '#f0fdfa',
+          100: '#ccfbf1',
+          200: '#99f6e4',
+          500: '#14b8a6',
+          600: '#0d9488',
+          700: '#0F766E',
+          800: '#115e59',
+          900: '#134e4a',
+          DEFAULT: '#0F766E',
+        },
+        simpul: {
+          50: '#fffbeb',
+          100: '#fef3c7',
+          200: '#fde68a',
+          400: '#fbbf24',
+          500: '#f59e0b',
+          600: '#D97706',
+          700: '#b45309',
+          DEFAULT: '#D97706',
+        },
+        nyasar: {
+          50: '#fef2f2',
+          100: '#fee2e2',
+          500: '#ef4444',
+          600: '#DC2626',
+          700: '#b91c1c',
+          DEFAULT: '#DC2626',
+        },
+        kertas: {
+          DEFAULT: '#F8FAFC',
+          card: '#FFFFFF',
+          subtle: '#F1F5F9',
+          border: '#E2E8F0',
+        },
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        heading: ['"Space Grotesk"', '"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        arabic: ['"Amiri"', '"Traditional Arabic"', 'serif'],
+      },
+      boxShadow: {
+        'map-card': '0 1px 2px rgba(15, 37, 55, 0.06), 0 8px 24px -12px rgba(15, 37, 55, 0.12)',
+        'map-elevated': '0 16px 40px -16px rgba(15, 37, 55, 0.24)',
+        'cta-simpul': '0 10px 28px -6px rgba(217, 119, 6, 0.42)',
+        'cta-jalur': '0 10px 28px -6px rgba(15, 118, 110, 0.35)',
+      },
+    },
+  },
+};
