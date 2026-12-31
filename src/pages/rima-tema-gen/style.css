@@ -1,0 +1,413 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  background-color: #fff9fa;
+  color: #3c3c3c;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+::selection {
+  background: #c27ba0;
+  color: #fff9fa;
+}
+
+.rima-paper-bg {
+  background-color: #fff9fa;
+  background-image:
+    radial-gradient(ellipse at 12% 0%, rgba(250, 218, 221, 0.7), transparent 46%),
+    radial-gradient(ellipse at 88% 8%, rgba(238, 213, 194, 0.45), transparent 42%),
+    linear-gradient(180deg, #fff9fa 0%, #fcf5f2 100%);
+}
+
+.rima-kw-rose {
+  color: #8a4569;
+}
+
+.rima-kw-underline {
+  text-decoration-line: underline;
+  text-decoration-color: #c27ba0;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.18em;
+}
+
+.rima-card {
+  background: #ffffff;
+  border: 1px solid #ead6dc;
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgba(60, 60, 60, 0.04);
+}
+
+.rima-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 9999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.rima-btn:focus-visible {
+  outline: 2px solid #8a4569;
+  outline-offset: 2px;
+}
+
+.rima-btn-primary {
+  background: #b0638b;
+  color: #fff9fa;
+  box-shadow: 0 10px 24px -14px rgba(176, 99, 139, 0.8);
+}
+
+.rima-btn-primary:hover {
+  background: #8a4569;
+}
+
+.rima-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.rima-btn-ghost {
+  background: #ffffff;
+  color: #8a4569;
+  border: 1px solid #ead6dc;
+}
+
+.rima-btn-ghost:hover {
+  background: #fcf5f2;
+}
+
+.rima-hero {
+  position: relative;
+  padding-top: 2.75rem;
+  padding-bottom: 5.25rem;
+}
+
+.rima-vsl {
+  width: 100%;
+  max-width: 56rem;
+  margin: 1.75rem auto 0;
+}
+
+.rima-vsl-frame {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid #ead6dc;
+  background: #3c3c3c;
+  box-shadow: 0 18px 40px -22px rgba(138, 69, 105, 0.45);
+}
+
+.rima-vsl-frame iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  max-width: none;
+}
+
+.rima-vsl-sound {
+  position: absolute;
+  left: 50%;
+  top: 0.75rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 249, 250, 0.18);
+  background: rgba(60, 60, 60, 0.88);
+  color: #fff9fa;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rima-vsl-sound:hover {
+  background: #3c3c3c;
+}
+
+.rima-vsl-sound:focus-visible {
+  outline: 2px solid #fff9fa;
+  outline-offset: 2px;
+}
+
+.rima-vsl-sound.hidden {
+  display: none;
+}
+
+.rima-hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.rima-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid #ead6dc;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6e5d62;
+}
+
+@media (min-width: 1024px) {
+  .rima-hero {
+    padding-top: 4rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .rima-vsl {
+    max-width: 64rem;
+  }
+}
+
+.rima-phone {
+  width: min(280px, 78vw);
+  margin: 0;
+  overflow: hidden;
+  border: 8px solid #3c3c3c;
+  border-radius: 1.85rem;
+  background: #fff9fa;
+  box-shadow: 0 18px 40px -22px rgba(138, 69, 105, 0.45);
+}
+
+.rima-phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.rima-phone-sm {
+  width: min(240px, 70vw);
+}
+
+.rima-phone-sm img {
+  max-height: 28rem;
+}
+
+.rima-float {
+  animation: rima-float 3.6s ease-in-out infinite;
+}
+
+.rima-shot-carousel {
+  position: relative;
+}
+
+.rima-shot-shell {
+  position: relative;
+}
+
+.rima-shot-track {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  padding: 0.25rem 1rem 0.75rem;
+  cursor: grab;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.rima-shot-track::-webkit-scrollbar {
+  display: none;
+}
+
+.rima-shot-track:active {
+  cursor: grabbing;
+}
+
+.rima-shot {
+  flex: 0 0 min(280px, 78vw);
+  width: min(280px, 78vw);
+  margin: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.rima-shot .rima-phone {
+  width: 100%;
+}
+
+.rima-shot img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.rima-shot figcaption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #8a4569;
+}
+
+.rima-shot-nav {
+  display: none;
+  position: absolute;
+  top: min(17rem, 46%);
+  z-index: 20;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid #ead6dc;
+  background: #ffffff;
+  color: #8a4569;
+  box-shadow: 0 8px 20px -14px rgba(60, 60, 60, 0.45);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.rima-shot-nav:hover {
+  background: #fcf5f2;
+}
+
+.rima-shot-nav:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.rima-shot-nav:focus-visible {
+  outline: 2px solid #8a4569;
+  outline-offset: 2px;
+}
+
+.rima-shot-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.rima-shot-nav--prev {
+  left: 0.25rem;
+}
+
+.rima-shot-nav--next {
+  right: 0.25rem;
+}
+
+.rima-shot-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.75rem;
+}
+
+.rima-shot-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rima-shot-dot::after {
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 9999px;
+  background: #ead6dc;
+}
+
+.rima-shot-dot.is-active::after {
+  background: #b0638b;
+}
+
+.rima-shot-dot:focus-visible {
+  outline: 2px solid #8a4569;
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .rima-shot-nav {
+    display: inline-flex;
+  }
+
+  .rima-shot-shell {
+    padding-inline: 3.25rem;
+  }
+}
+
+@keyframes rima-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+details[open] .faq-icon {
+  transform: rotate(180deg);
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-icon {
+  transition: transform 0.2s ease;
+}
+
+.rima-mode-tab[aria-selected="true"] {
+  background: #b0638b;
+  color: #fff9fa;
+  border-color: #b0638b;
+}
+
+.rima-sticky-cta {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rima-float {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
